@@ -294,7 +294,7 @@
     "language": "TypeScript",
     "topics": [],
     "repo": "https://github.com/rlawoals0529/Astralys",
-    "demo": null,
+    "demo": "https://astralys.rlawoals0529.workers.dev",
     "stars": 0,
     "rank": 900
   },
@@ -338,6 +338,17 @@
     "language": "Python",
     "topics": [],
     "repo": "https://github.com/rlawoals0529/gemma-4-developer-agent",
+    "demo": null,
+    "stars": 0,
+    "rank": 900
+  },
+  {
+    "name": "Homeward",
+    "blurb": "Every service has a story worth keeping. A local-first heritage application for U.S. military veterans.",
+    "description": "Every service has a story worth keeping. A local-first heritage application for U.S. military veterans.",
+    "language": null,
+    "topics": [],
+    "repo": "https://github.com/rlawoals0529/Homeward",
     "demo": null,
     "stars": 0,
     "rank": 900
