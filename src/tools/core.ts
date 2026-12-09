@@ -48,15 +48,16 @@ export function inspectText(input: string, mode: TextMode): string {
 }
 export type DiffRow = {kind:'same'|'added'|'removed';text:string};
 export function compareLines(before: string, after: string, ignoreSpace = false): DiffRow[] {
-  if (before.length > MAX_TEXT || after.length > MAX_TEXT) throw new Error('Keep each input within 50,000 characters.');
+  if (before.length > 200000 || after.length > 200000) throw new Error('Keep each input within 200,000 characters.');
   const a = before.replace(/\r\n/g,'\n').split('\n'), b = after.replace(/\r\n/g,'\n').split('\n');
-  if (a.length > 300 || b.length > 300) throw new Error('Compare up to 300 lines on each side.');
-  const equal = (x:string,y:string) => (ignoreSpace ? x.trim() : x) === (ignoreSpace ? y.trim() : y);
+  if (a.length > 2000 || b.length > 2000) throw new Error('Compare up to 2,000 lines on each side.');
+  const aa=ignoreSpace?a.map(s=>s.trim()):a,bb=ignoreSpace?b.map(s=>s.trim()):b;
+  const equal = (i:number,j:number) => aa[i] === bb[j];
   const dp = Array.from({length:a.length+1},() => new Uint16Array(b.length+1));
-  for (let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--) dp[i]![j] = equal(a[i]!,b[j]!) ? dp[i+1]![j+1]!+1 : Math.max(dp[i+1]![j]!,dp[i]![j+1]!);
+  for (let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--) dp[i]![j] = equal(i,j) ? dp[i+1]![j+1]!+1 : Math.max(dp[i+1]![j]!,dp[i]![j+1]!);
   const out: DiffRow[] = []; let i=0,j=0;
   while(i<a.length || j<b.length) {
-    if(i<a.length && j<b.length && equal(a[i]!,b[j]!)) { out.push({kind:'same',text:b[j++]!});i++; }
+    if(i<a.length && j<b.length && equal(i,j)) { out.push({kind:'same',text:b[j++]!});i++; }
     else if(j<b.length && (i===a.length || dp[i]![j+1]! > dp[i+1]![j]!)) out.push({kind:'added',text:b[j++]!});
     else out.push({kind:'removed',text:a[i++]!});
   }
@@ -118,4 +119,17 @@ export function admitImage(bytes: Uint8Array, size: number) {
 export function fitImage(width:number,height:number,maxWidth:number) {
   const scale=Math.min(1,maxWidth/width,4096/width,4096/height);
   return {width:Math.max(1,Math.round(width*scale)),height:Math.max(1,Math.round(height*scale))};
+}
+
+export function contrastRatio(foreground:string,background:string) {
+ const luminance=(hex:string)=>{
+  if(!/^#[0-9a-f]{6}$/i.test(hex))throw new Error('Use six-digit hex colors, such as #162E75.');
+  const channels=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+  return channels[0]!*.2126+channels[1]!*.7152+channels[2]!*.0722;
+ };
+ const a=luminance(foreground),b=luminance(background);
+ return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+}
+export function readableForeground(background:string) {
+ return contrastRatio('#000000',background)>=contrastRatio('#FFFFFF',background)?'#000000':'#FFFFFF';
 }
