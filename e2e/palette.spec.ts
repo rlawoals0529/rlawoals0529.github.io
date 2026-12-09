@@ -71,3 +71,11 @@ test("no text on the page is below AA contrast, in any palette", async ({ page }
   expect(probe.distinctPalettes, "some palettes painted nothing of their own").toBe(themes.length);
   expect(probe.failures, describeFailures(probe.failures)).toEqual([]);
 });
+
+test('open palette labels retain AA contrast across all active themes', async ({ page }) => {
+  await openPalette(page);
+  const probe = await probeContrast(page, themes);
+  expect(probe.distinctPalettes).toBe(themes.length);
+  expect(probe.classes).toContain('SPAN.swatch-name');
+  expect(probe.failures, describeFailures(probe.failures)).toEqual([]);
+});

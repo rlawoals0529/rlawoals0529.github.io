@@ -60,3 +60,6 @@
 .palette-toggle[aria-expanded=true] .palette-toggle-caret{transform:translateY(1px) rotate(225deg);opacity:1}
 .nav-actions .palette-toggle:hover,.nav-actions .palette-toggle[aria-expanded=true]{background:var(--panel);border-color:var(--line)}
 @media(max-width:680px){.nav-actions .palette-toggle{padding:10px;justify-content:center}}
+
+/* Preview IDs also match theme selectors; keep control text on the active page palette. */
+.palette-dropdown .swatch[data-theme]{--fg:inherit;--bg:inherit;--panel:inherit;--accent-text:inherit;--on-accent:inherit;color:var(--fg);color-scheme:inherit}
