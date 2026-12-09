@@ -247,3 +247,44 @@ if (!motion.matches && 'IntersectionObserver' in window) {
     reveal.observe(section);
   }
 }
+
+/* Reading preferences remain local and work when storage is unavailable. */
+const readPreference = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+const writePreference = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* session preference still applies */ } };
+const projectIndex = document.getElementById('work');
+const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-project-view]')];
+const setProjectView = (view: string) => {
+  const selected = view === 'list' ? 'list' : 'grid';
+  if (projectIndex) projectIndex.dataset.view = selected;
+  for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.projectView === selected));
+  writePreference('portfolio:view', selected);
+};
+setProjectView(readPreference('portfolio:view') ?? 'grid');
+for (const button of viewButtons) button.addEventListener('click', () => setProjectView(button.dataset.projectView ?? 'grid'));
+const motionButton = document.getElementById('motion-toggle');
+const setPaused = (paused: boolean) => {
+  document.documentElement.dataset.motion = paused ? 'paused' : 'playing';
+  motionButton?.setAttribute('aria-pressed', String(paused));
+  if (motionButton) motionButton.textContent = paused ? 'Resume animations' : 'Pause animations';
+};
+setPaused(readPreference('portfolio:motion') === 'paused');
+motionButton?.addEventListener('click', () => {
+  const paused = document.documentElement.dataset.motion !== 'paused';
+  setPaused(paused);
+  writePreference('portfolio:motion', paused ? 'paused' : 'playing');
+});
+const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-actions a[href^="#"]')];
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    const current = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+    if (!current) return;
+    for (const link of sectionLinks) {
+      if (link.hash === '#' + current.target.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-5% 0px -55% 0px' });
+  for (const link of sectionLinks) {
+    const section = document.getElementById(link.hash.slice(1));
+    if (section) sectionObserver.observe(section);
+  }
+}
