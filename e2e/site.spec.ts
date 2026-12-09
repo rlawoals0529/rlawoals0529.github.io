@@ -315,3 +315,20 @@ test('decoder excerpt handles text, JSON, malformed input, and literal markup lo
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test("résumé page and PDF are reachable from the portfolio", async ({ page, request }) => {
+  await ready(page);
+  await expect(page.getByRole("link", { name: "View résumé", exact: true })).toHaveAttribute("href", "/resume/");
+  await page.getByRole("link", { name: "View résumé", exact: true }).click();
+  await expect(page).toHaveTitle("James Kim — Résumé");
+  await expect(page.getByRole("heading", { name: "James Kim", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "shelfwear.rlawoals0529.workers.dev", exact: true })).toHaveAttribute("href", "https://shelfwear.rlawoals0529.workers.dev");
+  await expect(page.getByRole("link", { name: "Download PDF", exact: false })).toHaveAttribute("href", "/resume.pdf");
+  const pdf = await request.get("/resume.pdf");
+  expect(pdf.ok()).toBeTruthy();
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+  }
+});
