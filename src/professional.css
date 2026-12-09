@@ -93,3 +93,9 @@
 
 .spotlight-card:first-child .spotlight-copy{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:0 64px}
 @media(max-width:680px){.spotlight-card:first-child .spotlight-copy{display:block}}
+
+.experience a{text-decoration:none;align-items:center}
+.experience-link-label{text-decoration:underline;text-underline-offset:5px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+.experience a:hover .experience-link-label{text-decoration-color:currentColor}
+.experience a>span[aria-hidden]{display:inline-block;transition:transform 180ms}
+@media(prefers-reduced-motion:no-preference){.experience a:hover>span[aria-hidden]{transform:translateY(3px)}}
