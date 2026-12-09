@@ -31,7 +31,7 @@ export function mountPreview(root: HTMLElement) {
           try {
             const bytes = Uint8Array.from(atob(normalized), character => character.charCodeAt(0));
             result.textContent = new TextDecoder('utf-8', {fatal:true}).decode(bytes) || '(Empty decoded text)';
-          } catch { throw new Error('The value is not valid Base64-encoded UTF-8 text. It may contain binary data.'); }
+          } catch { throw new Error('This cannot be read as Base64 text. It may be a file or another format.'); }
         }
       }
     } catch (error) {
@@ -44,6 +44,26 @@ export function mountPreview(root: HTMLElement) {
   root.querySelector('.preview-example')?.addEventListener('click', () => {
     const input = field('input');
     if (input) input.value = field('mode')?.value === 'json' ? '{"project":"decoder","local":true}' : 'SGVsbG8sIHdvcmxkLg==';
+    render();
+  });
+
+  root.querySelector('[data-action="clear"]')?.addEventListener('click', () => {
+    const input = field('input');
+    if (input) { input.value = ''; input.focus(); }
+    render();
+  });
+  root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+    const values: Record<string,string> = {from:'0.022',to:'0.07',dpi:'800',sensitivity:'1'};
+    for (const [name,value] of Object.entries(values)) { const input = field(name); if (input) input.value = value; }
+    render();
+  });
+  root.querySelector('[data-action="swap"]')?.addEventListener('click', () => {
+    const from = field('from'), to = field('to'), sensitivity = field('sensitivity');
+    if (!from || !to || !sensitivity) return;
+    const converted = Number(sensitivity.value) * Number(from.value) / Number(to.value);
+    const previousFrom = from.value;
+    from.value = to.value; to.value = previousFrom;
+    if (Number.isFinite(converted) && converted >= .001 && converted <= 1000) sensitivity.value = String(Number(converted.toPrecision(12)));
     render();
   });
   render();
