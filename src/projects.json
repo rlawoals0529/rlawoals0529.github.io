@@ -1,8 +1,8 @@
 [
   {
     "name": "Ariadne",
-    "blurb": "Follow a username across the public web without pretending every page response is proof.",
-    "description": "Evidence-aware public username search with explicit confidence and provenance.",
+    "blurb": "Checks public sites for a username and separates confirmed matches, possible matches, missing accounts, and blocked checks.",
+    "description": "Checks public sites for a username and separates confirmed matches, possible matches, missing accounts, and blocked checks.",
     "language": "TypeScript",
     "topics": [
       "public-web",
@@ -17,8 +17,8 @@
   },
   {
     "name": "FantasyStats",
-    "blurb": "Fantasy football as odds. It does not sell you a projection, because a projection does not beat a season average, and it says so on the page.",
-    "description": "Fantasy football as odds, graded against what actually happened",
+    "blurb": "Displays fantasy-football scoring distributions, player comparisons, and a scorecard using nflverse statistics.",
+    "description": "Displays fantasy-football scoring distributions, player comparisons, and a scorecard using nflverse statistics.",
     "language": "TypeScript",
     "topics": [
       "data-visualization",
@@ -33,8 +33,8 @@
   },
   {
     "name": "sidereal",
-    "blurb": "A night sky you leave open while you work. Meteors are Wikipedia edits, the rings are earthquakes, and nothing in it is decorative.",
-    "description": "A night sky you leave open while you work, made of real events",
+    "blurb": "Visualizes Wikimedia edits, USGS earthquakes, ISS position, and NOAA aurora forecasts in a shared WebGL sky.",
+    "description": "Visualizes Wikimedia edits, USGS earthquakes, ISS position, and NOAA aurora forecasts in a shared WebGL sky.",
     "language": "TypeScript",
     "topics": [
       "accessibility",
@@ -49,8 +49,8 @@
   },
   {
     "name": "shelfwear",
-    "blurb": "Reads the files Steam already wrote to tell you what you bought and never launched.",
-    "description": "What your Steam library actually gets played",
+    "blurb": "Analyzes Steam libraries from local files or public profiles, with playtime views, comparisons, and share-card exports.",
+    "description": "Analyzes Steam libraries from local files or public profiles, with playtime views, comparisons, and share-card exports.",
     "language": "TypeScript",
     "topics": [
       "data-visualization",
@@ -65,8 +65,8 @@
   },
   {
     "name": "secondread",
-    "blurb": "Six checks over a real syntax tree. It asks the questions a reviewer would, and says what it cannot answer itself.",
-    "description": "Paste code, find out what a reviewer would ask",
+    "blurb": "Analyzes pasted code and diffs with syntax-tree checks, showing findings and the context needed to review them.",
+    "description": "Analyzes pasted code and diffs with syntax-tree checks, showing findings and the context needed to review them.",
     "language": "TypeScript",
     "topics": [
       "ast",
@@ -81,8 +81,8 @@
   },
   {
     "name": "notepad",
-    "blurb": "A language for the back of an envelope. Units, money and dates, each line worked out in the margin.",
-    "description": "Type maths in prose, answers in the margin",
+    "blurb": "A text-based calculator for arithmetic, units, currencies, and dates, with results shown beside each line.",
+    "description": "A text-based calculator for arithmetic, units, currencies, and dates, with results shown beside each line.",
     "language": "TypeScript",
     "topics": [
       "calculator",
@@ -97,8 +97,8 @@
   },
   {
     "name": "pc-audit",
-    "blurb": "Reads what Windows already measured about itself, and prints \"not measured\" where the rest of the genre guesses.",
-    "description": "What your Windows machine is actually costing you",
+    "blurb": "Collects Windows system measurements and displays a local hardware and performance report.",
+    "description": "Collects Windows system measurements and displays a local hardware and performance report.",
     "language": "TypeScript",
     "topics": [
       "accessibility",
@@ -113,8 +113,8 @@
   },
   {
     "name": "discern",
-    "blurb": "Wilson intervals and paired McNemar, so two eval runs are not called apart when the difference is noise.",
-    "description": "Eval harness that knows when a difference is noise",
+    "blurb": "Compares evaluation results using Wilson confidence intervals and paired McNemar tests.",
+    "description": "Compares evaluation results using Wilson confidence intervals and paired McNemar tests.",
     "language": "Python",
     "topics": [
       "ab-testing",
@@ -129,8 +129,8 @@
   },
   {
     "name": "depgraph",
-    "blurb": "One recursive CTE walks the whole npm graph, so a package reachable forty ways is still counted once.",
-    "description": "The true install cost of an npm dependency",
+    "blurb": "Explores npm dependency graphs with a PostgreSQL-backed API and an interactive web interface.",
+    "description": "Explores npm dependency graphs with a PostgreSQL-backed API and an interactive web interface.",
     "language": "TypeScript",
     "topics": [
       "dependency-graph",
@@ -145,8 +145,8 @@
   },
   {
     "name": "decoder",
-    "blurb": "Paste a token, a hash, a timestamp. It names it, opens it, and keeps opening what it finds inside.",
-    "description": "Paste anything, find out what it is",
+    "blurb": "Identifies and decodes pasted tokens, hashes, timestamps, and nested encodings in the browser.",
+    "description": "Identifies and decodes pasted tokens, hashes, timestamps, and nested encodings in the browser.",
     "language": "TypeScript",
     "topics": [
       "base64",
@@ -161,8 +161,8 @@
   },
   {
     "name": "tokenview",
-    "blurb": "Watch a sentence break into the pieces a model reads, then watch its meaning land on a map.",
-    "description": "Tokenizer and embedding map for language models",
+    "blurb": "Visualizes tokenization and text embeddings with models running in the browser.",
+    "description": "Visualizes tokenization and text embeddings with models running in the browser.",
     "language": "TypeScript",
     "topics": [
       "browser-ml",
@@ -177,8 +177,8 @@
   },
   {
     "name": "hikari",
-    "blurb": "Desktop widgets that are a folder and two files. A capability has to be asked for, and is refused by default.",
-    "description": "Desktop widgets in HTML, CSS and JavaScript",
+    "blurb": "A desktop-widget system with file-based widgets, explicit capability permissions, and a web preview.",
+    "description": "A desktop-widget system with file-based widgets, explicit capability permissions, and a web preview.",
     "language": "JavaScript",
     "topics": [
       "customization",
@@ -193,8 +193,8 @@
   },
   {
     "name": "yozora",
-    "blurb": "Fifteen palettes, a type scale and the texture rules, as one small system every page here runs on.",
-    "description": "Fifteen nocturnal colour themes for VS Code and terminals",
+    "blurb": "A collection of fifteen coordinated terminal and VS Code themes, also available as CSS design tokens.",
+    "description": "A collection of fifteen coordinated terminal and VS Code themes, also available as CSS design tokens.",
     "language": "CSS",
     "topics": [
       "anime",
@@ -209,8 +209,8 @@
   },
   {
     "name": "skill-radar",
-    "blurb": "Which agent skill actually fires for a given sentence, and which two are quietly competing.",
-    "description": "Which agent skill actually fires, and why",
+    "blurb": "Uses browser-based text embeddings to compare agent-skill triggers, semantic overlap, and token costs.",
+    "description": "Uses browser-based text embeddings to compare agent-skill triggers, semantic overlap, and token costs.",
     "language": "TypeScript",
     "topics": [
       "agent-skills",
@@ -225,8 +225,8 @@
   },
   {
     "name": "pane",
-    "blurb": "Drive a Chrome tab from a script. Caching off, fonts waited for, clips clamped, frames matched.",
-    "description": "Script a Chrome tab over the DevTools Protocol",
+    "blurb": "A dependency-free Node.js CLI for Chrome navigation, JavaScript evaluation, screenshots, and console capture.",
+    "description": "A dependency-free Node.js CLI for Chrome navigation, JavaScript evaluation, screenshots, and console capture.",
     "language": "JavaScript",
     "topics": [
       "automation",
@@ -241,8 +241,8 @@
   },
   {
     "name": "neon-bar",
-    "blurb": "A status bar for Windows, on fifteen palettes. Opaque, because a see-through bar is one a grey wallpaper can erase.",
-    "description": "A themeable Zebar status bar for Windows",
+    "blurb": "A Windows status bar for Zebar and GlazeWM with workspaces, media, system measurements, and theme selection.",
+    "description": "A Windows status bar for Zebar and GlazeWM with workspaces, media, system measurements, and theme selection.",
     "language": "TypeScript",
     "topics": [
       "customization",
@@ -257,8 +257,8 @@
   },
   {
     "name": "skill-lint",
-    "blurb": "Broken references, colliding triggers and context bloat in an agent's SKILL.md.",
-    "description": "Linter for agent SKILL.md files",
+    "blurb": "Checks agent skill files for broken references, naming mismatches, trigger collisions, and context size.",
+    "description": "Checks agent skill files for broken references, naming mismatches, trigger collisions, and context size.",
     "language": "TypeScript",
     "topics": [
       "agent-skills",
@@ -273,8 +273,8 @@
   },
   {
     "name": "agent-skills",
-    "blurb": "The skills themselves, each one written because a specific failure kept happening.",
-    "description": "Skills for coding agents, built from real failures",
+    "blurb": "Reusable Markdown workflows for code review, testing, issue triage, and UI design, with a searchable catalog.",
+    "description": "Reusable Markdown workflows for code review, testing, issue triage, and UI design, with a searchable catalog.",
     "language": "JavaScript",
     "topics": [
       "agent-skills",
@@ -289,10 +289,15 @@
   },
   {
     "name": "Astralys",
-    "blurb": "Privacy-first, local-first creative workspace and file conversion toolbox.",
-    "description": "Privacy-first, local-first creative workspace and file conversion toolbox.",
+    "blurb": "A browser-based image workspace for resizing, cropping, format conversion, metadata removal, and image-to-PDF export.",
+    "description": "A browser-based image workspace for resizing, cropping, format conversion, metadata removal, and image-to-PDF export.",
     "language": "TypeScript",
-    "topics": [],
+    "topics": [
+      "image-processing",
+      "web-workers",
+      "local-first",
+      "pdf"
+    ],
     "repo": "https://github.com/rlawoals0529/Astralys",
     "demo": "https://astralys.rlawoals0529.workers.dev",
     "stars": 0,
@@ -300,19 +305,24 @@
   },
   {
     "name": "atlas",
-    "blurb": "",
-    "description": "",
+    "blurb": "A sourced gaming-peripheral catalog with filters, side-by-side comparisons, mouse-shape overlays, and sensitivity tools.",
+    "description": "A sourced gaming-peripheral catalog with filters, side-by-side comparisons, mouse-shape overlays, and sensitivity tools.",
     "language": "TypeScript",
-    "topics": [],
+    "topics": [
+      "gaming",
+      "peripherals",
+      "react",
+      "cloudflare-workers"
+    ],
     "repo": "https://github.com/rlawoals0529/atlas",
-    "demo": null,
+    "demo": "https://atlas.rlawoals0529.workers.dev",
     "stars": 0,
     "rank": 900
   },
   {
     "name": "destiny-roadmap",
-    "blurb": "A personal Destiny 2 checklist, from Iconoclasm to the next good step",
-    "description": "A personal Destiny 2 checklist, from Iconoclasm to the next good step",
+    "blurb": "A personal Destiny 2 checklist with prerequisites, equipment routes, source links, and browser-local progress.",
+    "description": "A personal Destiny 2 checklist with prerequisites, equipment routes, source links, and browser-local progress.",
     "language": "JavaScript",
     "topics": [],
     "repo": "https://github.com/rlawoals0529/destiny-roadmap",
@@ -322,8 +332,8 @@
   },
   {
     "name": "ev-purchase-prediction",
-    "blurb": "Kaggle tabular ML project for EV purchase prediction using cross-validation, feature experiments, and model ensembling.",
-    "description": "Kaggle tabular ML project for EV purchase prediction using cross-validation, feature experiments, and model ensembling.",
+    "blurb": "A Kaggle EV-purchase classification project using cross-validation, feature engineering, and model ensembles.",
+    "description": "A Kaggle EV-purchase classification project using cross-validation, feature engineering, and model ensembles.",
     "language": "Python",
     "topics": [],
     "repo": "https://github.com/rlawoals0529/ev-purchase-prediction",
@@ -333,22 +343,11 @@
   },
   {
     "name": "gemma-4-developer-agent",
-    "blurb": "Coding agent built for the Google Gemma 4 Developer Agent Competition, with tool use, evaluation, and benchmark-driven iteration.",
-    "description": "Coding agent built for the Google Gemma 4 Developer Agent Competition, with tool use, evaluation, and benchmark-driven iteration.",
+    "blurb": "A Gemma-based coding-agent competition entry with repository tools, patch generation, and benchmark packaging.",
+    "description": "A Gemma-based coding-agent competition entry with repository tools, patch generation, and benchmark packaging.",
     "language": "Python",
     "topics": [],
     "repo": "https://github.com/rlawoals0529/gemma-4-developer-agent",
-    "demo": null,
-    "stars": 0,
-    "rank": 900
-  },
-  {
-    "name": "Homeward",
-    "blurb": "Every service has a story worth keeping. A local-first heritage application for U.S. military veterans.",
-    "description": "Every service has a story worth keeping. A local-first heritage application for U.S. military veterans.",
-    "language": null,
-    "topics": [],
-    "repo": "https://github.com/rlawoals0529/Homeward",
     "demo": null,
     "stars": 0,
     "rank": 900

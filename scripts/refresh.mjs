@@ -16,27 +16,130 @@ const USER = "rlawoals0529";
 
 /** Rank, and the line that says why it is worth a click. Lower rank shows first. */
 const CURATED = {
-  Ariadne:    { rank: 1, blurb: "Follow a username across the public web without pretending every page response is proof.", description: "Evidence-aware public username search with explicit confidence and provenance.", demo: "https://ariadne.rlawoals0529.workers.dev", topics: ["public-web", "evidence", "cloudflare-workers", "react"] },
-  FantasyStats: { rank: 2, blurb: "Fantasy football as odds. It does not sell you a projection, because a projection does not beat a season average, and it says so on the page." },
-  sidereal:   { rank: 3, blurb: "A night sky you leave open while you work. Meteors are Wikipedia edits, the rings are earthquakes, and nothing in it is decorative." },
-  shelfwear:  { rank: 4, blurb: "Reads the files Steam already wrote to tell you what you bought and never launched.", demo: "https://shelfwear.rlawoals0529.workers.dev" },
-  secondread: { rank: 5, blurb: "Six checks over a real syntax tree. It asks the questions a reviewer would, and says what it cannot answer itself." },
-  notepad:    { rank: 6, blurb: "A language for the back of an envelope. Units, money and dates, each line worked out in the margin." },
-  "pc-audit": { rank: 7, blurb: "Reads what Windows already measured about itself, and prints \"not measured\" where the rest of the genre guesses." },
-  discern:    { rank: 8, blurb: "Wilson intervals and paired McNemar, so two eval runs are not called apart when the difference is noise." },
-  depgraph:   { rank: 9, blurb: "One recursive CTE walks the whole npm graph, so a package reachable forty ways is still counted once." },
-  decoder:    { rank: 10, blurb: "Paste a token, a hash, a timestamp. It names it, opens it, and keeps opening what it finds inside." },
-  tokenview:  { rank: 11, blurb: "Watch a sentence break into the pieces a model reads, then watch its meaning land on a map." },
-  hikari:     { rank: 12, blurb: "Desktop widgets that are a folder and two files. A capability has to be asked for, and is refused by default." },
-  yozora:     { rank: 13, blurb: "Fifteen palettes, a type scale and the texture rules, as one small system every page here runs on." },
-  "skill-radar": { rank: 14, blurb: "Which agent skill actually fires for a given sentence, and which two are quietly competing." },
-  "streaming-markdown": { rank: 15, blurb: "Trim a half-arrived markdown frame to the longest valid prefix, so nothing has to be un-rendered." },
-  pane:       { rank: 16, blurb: "Drive a Chrome tab from a script. Caching off, fonts waited for, clips clamped, frames matched." },
-  "neon-bar": { rank: 17, blurb: "A status bar for Windows, on fifteen palettes. Opaque, because a see-through bar is one a grey wallpaper can erase." },
-  "skill-lint": { rank: 18, blurb: "Broken references, colliding triggers and context bloat in an agent's SKILL.md." },
-  "agent-skills": { rank: 19, blurb: "The skills themselves, each one written because a specific failure kept happening." },
+  "Ariadne": {
+    "rank": 1,
+    "blurb": "Checks public sites for a username and separates confirmed matches, possible matches, missing accounts, and blocked checks.",
+    "description": "Checks public sites for a username and separates confirmed matches, possible matches, missing accounts, and blocked checks."
+  },
+  "FantasyStats": {
+    "rank": 2,
+    "blurb": "Displays fantasy-football scoring distributions, player comparisons, and a scorecard using nflverse statistics.",
+    "description": "Displays fantasy-football scoring distributions, player comparisons, and a scorecard using nflverse statistics."
+  },
+  "sidereal": {
+    "rank": 3,
+    "blurb": "Visualizes Wikimedia edits, USGS earthquakes, ISS position, and NOAA aurora forecasts in a shared WebGL sky.",
+    "description": "Visualizes Wikimedia edits, USGS earthquakes, ISS position, and NOAA aurora forecasts in a shared WebGL sky."
+  },
+  "shelfwear": {
+    "rank": 4,
+    "blurb": "Analyzes Steam libraries from local files or public profiles, with playtime views, comparisons, and share-card exports.",
+    "description": "Analyzes Steam libraries from local files or public profiles, with playtime views, comparisons, and share-card exports."
+  },
+  "secondread": {
+    "rank": 5,
+    "blurb": "Analyzes pasted code and diffs with syntax-tree checks, showing findings and the context needed to review them.",
+    "description": "Analyzes pasted code and diffs with syntax-tree checks, showing findings and the context needed to review them."
+  },
+  "notepad": {
+    "rank": 6,
+    "blurb": "A text-based calculator for arithmetic, units, currencies, and dates, with results shown beside each line.",
+    "description": "A text-based calculator for arithmetic, units, currencies, and dates, with results shown beside each line."
+  },
+  "pc-audit": {
+    "rank": 7,
+    "blurb": "Collects Windows system measurements and displays a local hardware and performance report.",
+    "description": "Collects Windows system measurements and displays a local hardware and performance report."
+  },
+  "discern": {
+    "rank": 8,
+    "blurb": "Compares evaluation results using Wilson confidence intervals and paired McNemar tests.",
+    "description": "Compares evaluation results using Wilson confidence intervals and paired McNemar tests."
+  },
+  "depgraph": {
+    "rank": 9,
+    "blurb": "Explores npm dependency graphs with a PostgreSQL-backed API and an interactive web interface.",
+    "description": "Explores npm dependency graphs with a PostgreSQL-backed API and an interactive web interface."
+  },
+  "decoder": {
+    "rank": 10,
+    "blurb": "Identifies and decodes pasted tokens, hashes, timestamps, and nested encodings in the browser.",
+    "description": "Identifies and decodes pasted tokens, hashes, timestamps, and nested encodings in the browser."
+  },
+  "tokenview": {
+    "rank": 11,
+    "blurb": "Visualizes tokenization and text embeddings with models running in the browser.",
+    "description": "Visualizes tokenization and text embeddings with models running in the browser."
+  },
+  "hikari": {
+    "rank": 12,
+    "blurb": "A desktop-widget system with file-based widgets, explicit capability permissions, and a web preview.",
+    "description": "A desktop-widget system with file-based widgets, explicit capability permissions, and a web preview."
+  },
+  "yozora": {
+    "rank": 13,
+    "blurb": "A collection of fifteen coordinated terminal and VS Code themes, also available as CSS design tokens.",
+    "description": "A collection of fifteen coordinated terminal and VS Code themes, also available as CSS design tokens."
+  },
+  "skill-radar": {
+    "rank": 14,
+    "blurb": "Uses browser-based text embeddings to compare agent-skill triggers, semantic overlap, and token costs.",
+    "description": "Uses browser-based text embeddings to compare agent-skill triggers, semantic overlap, and token costs."
+  },
+  "pane": {
+    "rank": 16,
+    "blurb": "A dependency-free Node.js CLI for Chrome navigation, JavaScript evaluation, screenshots, and console capture.",
+    "description": "A dependency-free Node.js CLI for Chrome navigation, JavaScript evaluation, screenshots, and console capture."
+  },
+  "neon-bar": {
+    "rank": 17,
+    "blurb": "A Windows status bar for Zebar and GlazeWM with workspaces, media, system measurements, and theme selection.",
+    "description": "A Windows status bar for Zebar and GlazeWM with workspaces, media, system measurements, and theme selection."
+  },
+  "skill-lint": {
+    "rank": 18,
+    "blurb": "Checks agent skill files for broken references, naming mismatches, trigger collisions, and context size.",
+    "description": "Checks agent skill files for broken references, naming mismatches, trigger collisions, and context size."
+  },
+  "agent-skills": {
+    "rank": 19,
+    "blurb": "Reusable Markdown workflows for code review, testing, issue triage, and UI design, with a searchable catalog.",
+    "description": "Reusable Markdown workflows for code review, testing, issue triage, and UI design, with a searchable catalog."
+  },
+  "Astralys": {
+    "rank": 900,
+    "blurb": "A browser-based image workspace for resizing, cropping, format conversion, metadata removal, and image-to-PDF export.",
+    "description": "A browser-based image workspace for resizing, cropping, format conversion, metadata removal, and image-to-PDF export."
+  },
+  "atlas": {
+    "rank": 900,
+    "blurb": "A sourced gaming-peripheral catalog with filters, side-by-side comparisons, mouse-shape overlays, and sensitivity tools.",
+    "description": "A sourced gaming-peripheral catalog with filters, side-by-side comparisons, mouse-shape overlays, and sensitivity tools.",
+    "demo": "https://atlas.rlawoals0529.workers.dev",
+    "topics": [
+      "gaming",
+      "peripherals",
+      "react",
+      "cloudflare-workers"
+    ]
+  },
+  "destiny-roadmap": {
+    "rank": 900,
+    "blurb": "A personal Destiny 2 checklist with prerequisites, equipment routes, source links, and browser-local progress.",
+    "description": "A personal Destiny 2 checklist with prerequisites, equipment routes, source links, and browser-local progress."
+  },
+  "ev-purchase-prediction": {
+    "rank": 900,
+    "blurb": "A Kaggle EV-purchase classification project using cross-validation, feature engineering, and model ensembles.",
+    "description": "A Kaggle EV-purchase classification project using cross-validation, feature engineering, and model ensembles."
+  },
+  "gemma-4-developer-agent": {
+    "rank": 900,
+    "blurb": "A Gemma-based coding-agent competition entry with repository tools, patch generation, and benchmark packaging.",
+    "description": "A Gemma-based coding-agent competition entry with repository tools, patch generation, and benchmark packaging."
+  }
 };
-const HIDDEN_PROJECTS = new Set(["streaming-markdown", "arc-agi-3-agent"]);
+const HIDDEN_PROJECTS = new Set(["streaming-markdown", "arc-agi-3-agent", "homeward"]);
 
 const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
 const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`, {

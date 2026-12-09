@@ -18,10 +18,23 @@ type Spotlight = {
 
 const SPOTLIGHTS: Spotlight[] = [
   {
+    name: "Atlas",
+    eyebrow: "Peripheral catalog & comparison",
+    summary: "A sourced catalog of gaming mice, mousepads, skates, keyboards, and switches with comparison and setup tools.",
+    stack: "React / TypeScript / Vite / Cloudflare Workers",
+    scope: "Catalog data / filters / shape comparison / sensitivity tools",
+    problem: "Peripheral specifications and review measurements use different sources and formats. Comparing products requires retaining those differences.",
+    decisions: ["Keep manufacturer specifications, independent measurements, and derived guidance labeled separately.", "Compare mouse geometry with aligned top and side outlines.", "Provide category-specific filters and shareable setup and comparison URLs."],
+    takeaway: "React interface, a shared sourced catalog, Worker API, shape overlays, and DPI-to-cm/360 conversion tools.",
+    demo: "https://atlas.rlawoals0529.workers.dev",
+    repo: "https://github.com/rlawoals0529/atlas",
+    visual: "thread",
+  },
+  {
     name: "Ariadne",
     eyebrow: "Evidence-aware search",
     summary:
-      "A public-username footprint tool that keeps verified matches separate from plausible pages instead of turning every response into a confident yes or no.",
+      "Checks public sites for a username, reports the evidence behind each result, and compares up to six usernames.",
     stack: "React 19 · TypeScript · Vite · Cloudflare Workers",
     scope: "Search model · source adapters · comparison UX · Worker",
     problem:
@@ -32,36 +45,16 @@ const SPOTLIGHTS: Spotlight[] = [
       "Keep credentialed integrations server-side and avoid storing searches or comparisons.",
     ],
     takeaway:
-      "This project shows how I handle uncertainty in a product: the evidence model is part of the interface, not hidden behind it.",
+      "React frontend, source-specific adapters, and a Cloudflare Worker API. Results retain their source and check status.",
     demo: "https://ariadne.rlawoals0529.workers.dev",
     repo: "https://github.com/rlawoals0529/Ariadne",
     visual: "thread",
   },
   {
-    name: "FantasyStats",
-    eyebrow: "Data product",
-    summary:
-      "Fantasy football as probability instead of a single projection. The project started by testing whether a model could beat a simple season-average baseline.",
-    stack: "TypeScript · nflverse data · Sleeper identifiers",
-    scope: "Model evaluation · probability UX · data pipeline · scorecard",
-    problem:
-      "Weekly fantasy scores are noisy enough that a confident-looking point projection can imply precision the data does not support.",
-    decisions: [
-      "Benchmark the model against a simple season-average baseline before deciding what the product should promise.",
-      "When the model did not beat that baseline, make uncertainty and distributions the product instead of hiding the result.",
-      "Grade prior claims with a scorecard so the product has to account for what actually happened.",
-    ],
-    takeaway:
-      "The interesting part is not a model score; it is the product decision that came after the evaluation result.",
-    demo: "https://fantasystats.rlawoals0529.workers.dev",
-    repo: "https://github.com/rlawoals0529/FantasyStats",
-    visual: "probability",
-  },
-  {
     name: "sidereal",
     eyebrow: "Real-time visualization",
     summary:
-      "A live night sky where every visible event traces back to measured data: Wikipedia edits, earthquakes, the ISS, NOAA aurora forecasts, and other connected viewers.",
+      "Maps Wikimedia edits, earthquakes, ISS position, and aurora forecasts to a shared WebGL visualization.",
     stack: "Cloudflare Workers · Durable Objects · WebSockets · WebGL",
     scope: "Realtime feeds · provenance rules · WebGL · shared presence",
     problem:
@@ -72,7 +65,7 @@ const SPOTLIGHTS: Spotlight[] = [
       "Use the real sidereal rotation rate and a Durable Object-backed shared room for live presence.",
     ],
     takeaway:
-      "This is a visual project, but the main design constraint is provenance: motion and decoration have to mean something.",
+      "WebGL rendering, WebSocket presence, Cloudflare Workers, and Durable Objects. Wikipedia placement uses language-region approximations.",
     demo: "https://sidereal.rlawoals0529.workers.dev",
     repo: "https://github.com/rlawoals0529/sidereal",
     visual: "sky",
@@ -81,7 +74,7 @@ const SPOTLIGHTS: Spotlight[] = [
     name: "shelfwear",
     eyebrow: "Privacy + product",
     summary:
-      "A Steam-library analyzer with two deliberately different data paths: local files for maximum privacy and a public-profile mode for easy sharing.",
+      "Analyzes Steam libraries from local files or public profiles, with playtime views, comparisons, and share-card exports.",
     stack: "TypeScript · React · Vite · Cloudflare Workers",
     scope: "Local parsing · privacy boundaries · sharing UX · Worker API",
     problem:
@@ -92,55 +85,12 @@ const SPOTLIGHTS: Spotlight[] = [
       "Make share cards and comparisons stateless so the social layer does not require user accounts.",
     ],
     takeaway:
-      "The product is intentionally shaped around what each data source is allowed to know, rather than pretending the two modes are equivalent.",
+      "Browser-side Steam-file parsing, a credentialed Worker for public profiles, and browser-generated share cards.",
     demo: "https://shelfwear.rlawoals0529.workers.dev",
     repo: "https://github.com/rlawoals0529/shelfwear",
     visual: "shelf",
   },
 ];
-
-function visualMarkup(visual: Visual): string {
-  if (visual === "thread") {
-    return `
-      <div class="case-visual case-thread" aria-hidden="true">
-        <span class="thread-line line-a"></span>
-        <span class="thread-line line-b"></span>
-        <span class="thread-node node-a">Found</span>
-        <span class="thread-node node-b">Maybe</span>
-        <span class="thread-node node-c">Exact</span>
-        <span class="thread-node node-d">?</span>
-      </div>`;
-  }
-
-  if (visual === "probability") {
-    return `
-      <div class="case-visual case-probability" aria-hidden="true">
-        <span class="prob-baseline"></span>
-        <span class="prob-bar p1"></span><span class="prob-bar p2"></span><span class="prob-bar p3"></span>
-        <span class="prob-bar p4"></span><span class="prob-bar p5"></span><span class="prob-bar p6"></span>
-        <span class="prob-label">distribution, not a guess</span>
-      </div>`;
-  }
-
-  if (visual === "sky") {
-    return `
-      <div class="case-visual case-sky" aria-hidden="true">
-        <span class="sky-orbit orbit-one"></span>
-        <span class="sky-orbit orbit-two"></span>
-        <span class="sky-star s1"></span><span class="sky-star s2"></span><span class="sky-star s3"></span>
-        <span class="sky-star s4"></span><span class="sky-star s5"></span><span class="sky-star s6"></span>
-        <span class="sky-object">ISS</span>
-      </div>`;
-  }
-
-  return `
-    <div class="case-visual case-shelf" aria-hidden="true">
-      <span class="shelf-line"></span>
-      <span class="game-spine g1"></span><span class="game-spine g2"></span><span class="game-spine g3"></span>
-      <span class="game-spine g4"></span><span class="game-spine g5"></span><span class="game-spine g6"></span>
-      <span class="shelf-note">local / public</span>
-    </div>`;
-}
 
 export function renderSpotlights(): string {
   return SPOTLIGHTS.map(
@@ -159,10 +109,10 @@ export function renderSpotlights(): string {
           <p class="spotlight-stack">${esc(project.stack)}</p>
         </div>
 
-        ${visualMarkup(project.visual)}
+        
 
         <details class="spotlight-details">
-          <summary>Open case notes <span aria-hidden="true">↘</span></summary>
+          <summary>Open case notes <span aria-hidden="true">+</span></summary>
           <div class="case-notes">
             <section>
               <span class="case-label">Problem</span>
@@ -175,15 +125,15 @@ export function renderSpotlights(): string {
               </ul>
             </section>
             <section class="case-takeaway">
-              <span class="case-label">What this demonstrates</span>
+              <span class="case-label">Implementation</span>
               <p>${esc(project.takeaway)}</p>
             </section>
           </div>
         </details>
 
         <div class="spotlight-actions">
-          <a href="${esc(project.demo)}">Open project <span aria-hidden="true">↗</span></a>
-          <a href="${esc(project.repo)}">Source <span aria-hidden="true">↗</span></a>
+          <a href="${esc(project.demo)}">Open project <span aria-hidden="true">&#8599;</span></a>
+          <a href="${esc(project.repo)}">Source <span aria-hidden="true">&#8599;</span></a>
         </div>
       </article>`;
     },

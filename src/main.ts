@@ -1,15 +1,15 @@
-import "./style.css";
+import "./professional.css";
+import "./atmosphere.css";
 import projects from "./projects.json";
 import palettes from "./theme/palettes.json";
-import { grid } from "./render";
+import { grid, esc } from "./render";
 import { renderSpotlights } from "./spotlights";
 import type { Project } from "./types";
-import { createThemeStore, DEFAULT_THEME, grouped, type Theme } from "./lib/theme";
+import { createThemeStore, grouped, type Theme } from "./lib/theme";
 import { wirePalette } from "./lib/palette-keys";
-import { attachTilt } from "./tilt";
 
 const THEMES = palettes as Theme[];
-const HIDDEN_PROJECTS = new Set(["arc-agi-3-agent"]);
+const HIDDEN_PROJECTS = new Set(["arc-agi-3-agent", "homeward"]);
 const all = (projects as Project[]).filter((project) => !HIDDEN_PROJECTS.has(project.name.toLowerCase()));
 
 /* ---- the grid ----------------------------------------------------------------------------- */
@@ -29,10 +29,12 @@ mount("live-grid", grid(live));
 mount("rest-grid", grid(rest, live.length));
 
 // After both grids are mounted, or it finds no cards.
-attachTilt();
+
 
 const count = document.getElementById("counts");
 if (count) count.textContent = `${all.length} projects · ${live.length} live in your browser`;
+
+document.getElementById("portfolio-summary")!.textContent = `${all.length} public projects`;
 
 const heroProjectCount = document.getElementById("hero-project-count");
 const heroLiveCount = document.getElementById("hero-live-count");
@@ -64,6 +66,10 @@ const cardMatchesFilter = (card: HTMLElement, filter: string) => {
 
 const applyProjectFilters = () => {
   const query = (searchInput?.value ?? "").trim().toLowerCase();
+  const url = new URL(location.href);
+  query ? url.searchParams.set("q", query) : url.searchParams.delete("q");
+  activeFilter !== "all" ? url.searchParams.set("filter", activeFilter) : url.searchParams.delete("filter");
+  history.replaceState(null, "", url);
   let visible = 0;
 
   for (const card of projectCards) {
@@ -99,15 +105,24 @@ for (const button of filterButtons) {
 
 searchInput?.addEventListener("input", applyProjectFilters);
 
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    searchInput?.focus();
+    searchInput?.scrollIntoView({ block: "center", behavior: "auto" });
+  }
+});
+
 /* ---- contact ------------------------------------------------------------------------------ */
 
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
   button.addEventListener("click", async () => {
     const value = button.dataset.copy;
     const action = button.querySelector<HTMLElement>(".contact-action");
-    if (!value || !navigator.clipboard) return;
+    if (!value) return;
 
     try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(value);
       if (action) action.textContent = "Copied";
       window.setTimeout(() => {
@@ -121,7 +136,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")
 
 /* ---- palette ------------------------------------------------------------------------------ */
 
-const store = createThemeStore(THEMES, DEFAULT_THEME, "portfolio:theme");
+const store = createThemeStore(THEMES, "lapis-zenith", "portfolio:theme");
 const list = document.getElementById("palette-list");
 const paletteToggle = document.getElementById("palette-toggle") as HTMLButtonElement | null;
 const paletteDropdown = document.getElementById("palette-dropdown");
@@ -138,7 +153,7 @@ if (list && paletteToggle && paletteDropdown && paletteLabel && paletteChip) {
         ${g.themes
           .map(
             (t) => `<button class="swatch" type="button" data-theme="${t.id}">
-              <span class="swatch-page" aria-hidden="true">
+              <span class="swatch-page" style="--swatch-accent: ${esc(t.accent)}" aria-hidden="true">
                 <span class="swatch-ink">Aa</span>
                 <span class="swatch-dot accent"></span>
                 <span class="swatch-dot second"></span>
@@ -198,4 +213,37 @@ if (list && paletteToggle && paletteDropdown && paletteLabel && paletteChip) {
 
   select(chosen);
   picker.refresh();
+}
+
+const savedFilters = new URLSearchParams(location.search);
+if (searchInput) searchInput.value = savedFilters.get('q') ?? '';
+const requestedFilter = savedFilters.get('filter') ?? 'all';
+activeFilter = filterButtons.some(b => b.dataset.filter === requestedFilter) ? requestedFilter : 'all';
+const syncFilters = () => {
+  for (const button of filterButtons) {
+    const selected = button.dataset.filter === activeFilter;
+    button.classList.toggle('is-active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+  applyProjectFilters();
+};
+syncFilters();
+document.getElementById('reset-filters')?.addEventListener('click', () => {
+  activeFilter = 'all';
+  if (searchInput) searchInput.value = '';
+  syncFilters();
+  searchInput?.focus();
+});
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!motion.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('is-revealed');
+      reveal.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px 80px 0px', threshold: 0.05 });
+  for (const section of document.querySelectorAll('.spotlight-card, .contact')) {
+    section.classList.add('reveal-ready');
+    reveal.observe(section);
+  }
 }
