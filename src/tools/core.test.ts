@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {gradientCSS,convertMouse,inspectText,compareLines,signature,admitImage,fitImage} from './core';
+import {gradientCSS,convertMouse,inspectText,compareLines,signature,admitImage,fitImage,contrastRatio,readableForeground} from './core';
 describe('tool calculations and input boundaries',()=>{
  it('keeps physical turn distance across games and DPI changes',()=>{
    const r=convertMouse(800,1,.022,.07,1600);
@@ -33,7 +33,7 @@ describe('tool calculations and input boundaries',()=>{
    expect(compareLines('a\nb','a\nc')).toEqual([{kind:'same',text:'a'},{kind:'removed',text:'b'},{kind:'added',text:'c'}]);
    expect(compareLines(' x ','x',true)).toEqual([{kind:'same',text:'x'}]);
    expect(compareLines('','x').some(r=>r.kind==='added'&&r.text==='x')).toBe(true);
-   expect(()=>compareLines('x\n'.repeat(301),'')).toThrow();
+   expect(()=>compareLines('x\n'.repeat(2001),'')).toThrow();
  });
  it('identifies common containers without trusting the extension',()=>{
    expect(signature(new TextEncoder().encode('%PDF-1.7'))).toBe('PDF document');
@@ -48,4 +48,15 @@ describe('tool calculations and input boundaries',()=>{
    expect(fitImage(960,600,2000)).toEqual({width:960,height:600});
    expect(fitImage(1920,1080,960)).toEqual({width:960,height:540});
  });
+});
+
+it('reports contrast accurately and suggests a readable solid foreground',()=>{
+ expect(contrastRatio('#000000','#FFFFFF')).toBe(21);
+ expect(contrastRatio('#123456','#123456')).toBe(1);
+ for(const color of ['#FEE2CE','#162E75','#E78DA5','#888888','#070D22'])expect(contrastRatio(readableForeground(color),color)).toBeGreaterThanOrEqual(4.5);
+ expect(()=>contrastRatio('red','#FFFFFF')).toThrow();
+});
+it('accepts larger bounded comparisons and rejects the new character limit',()=>{
+ expect(compareLines('line\n'.repeat(1500),'line\n'.repeat(1500))).toHaveLength(1501);
+ expect(()=>compareLines('x'.repeat(200001),'')).toThrow();
 });

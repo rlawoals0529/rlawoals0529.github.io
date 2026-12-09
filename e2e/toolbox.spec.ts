@@ -1,4 +1,5 @@
 import {test,expect,type Download} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
 import {probeContrast,describeFailures} from './contrast-probe';
 import themes from '../src/theme/palettes.json' with {type:'json'};
 async function pngSize(download:Download) {
@@ -15,7 +16,7 @@ test('all seven tools have direct links, favorites, recent tools, and combined s
  await page.keyboard.press('Control+k');const dialog=page.getByRole('dialog',{name:'Find a project or tool'});
  await expect(dialog).toBeVisible();await dialog.getByRole('searchbox').fill('Palette');
  await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
- await expect(page.locator('#active-tool-title')).toHaveText('Palette playground');await expect(page).toHaveURL(/tool=palette/);
+ await expect(page.locator('#active-tool-title')).toHaveText('Palette playground');await expect(page).toHaveURL(/\/tools\/palette\//);
  await page.reload();await expect(page.locator('#active-tool-title')).toHaveText('Palette playground');
  await expect(page.locator('.toolbox-recent')).toContainText('Palette playground');
  await page.getByRole('button',{name:'Close tool',exact:true}).click();await expect(page.locator('.tool-workspace')).toBeHidden();
@@ -25,8 +26,8 @@ test('palette controls export actual PNG files and valid CSS',async({page})=>{
  await tool(page,'palette');
  const mount=page.locator('.tool-mount');await mount.locator('[name="angle"]').evaluate(el=>{(el as HTMLInputElement).value='90';el.dispatchEvent(new Event('input',{bubbles:true}));});
  await expect(mount.locator('.tool-code')).toContainText('linear-gradient(90deg');
- await mount.getByRole('button',{name:'Add color',exact:true}).click();await expect(mount.locator('input[type=color]')).toHaveCount(5);
- await mount.getByRole('button',{name:'Remove last color',exact:true}).click();await expect(mount.locator('input[type=color]')).toHaveCount(4);
+ await mount.getByRole('button',{name:'Add color',exact:true}).click();await expect(mount.locator('.tool-color-stops input[type=color]')).toHaveCount(5);
+ await mount.getByRole('button',{name:'Remove last color',exact:true}).click();await expect(mount.locator('.tool-color-stops input[type=color]')).toHaveCount(4);
  const download=page.waitForEvent('download');await mount.getByRole('button',{name:'Download wallpaper',exact:true}).click();const file=await download;expect(file.suggestedFilename()).toBe('palette-wallpaper.png');expect(await pngSize(file)).toEqual({width:1920,height:1080});
 });
 test('mouse conversion handles DPI changes, swapping, reset, and invalid input',async({page})=>{
@@ -48,7 +49,7 @@ test('comparison labels changes and validates limits',async({page})=>{
  await tool(page,'diff');const m=page.locator('.tool-mount');
  await m.locator('[name="before"]').fill('one\ntwo');await m.locator('[name="after"]').fill('one\nthree');
  await m.getByRole('button',{name:'Compare',exact:true}).click();await expect(m.locator('.diff-added')).toContainText('three');await expect(m.locator('.diff-removed')).toContainText('two');
- await m.locator('[name="after"]').fill('x\n'.repeat(301));await m.getByRole('button',{name:'Compare',exact:true}).click();await expect(m.locator('.tool-status')).toContainText('300 lines');
+ await m.locator('[name="after"]').fill('x\n'.repeat(2001));await m.getByRole('button',{name:'Compare',exact:true}).click();await expect(m.locator('.tool-status')).toContainText('2,000 lines');
 });
 test('file inspector reads a real file and computes its SHA-256 locally',async({page})=>{
  await tool(page,'file');const m=page.locator('.tool-mount');
@@ -96,4 +97,91 @@ test('collapsed project previews share a height and aligned disclosure rows',asy
  const sa=await summaries.nth(0).boundingBox(),sb=await summaries.nth(1).boundingBox();
  expect(Math.abs(sa!.y-sb!.y)).toBeLessThanOrEqual(1);
  await summaries.nth(1).click();await expect(page.locator('[data-preview="decoder"] [data-result]')).toBeVisible();
+});
+
+test('palette contrast explains failures and suggests readable text',async({page})=>{
+ await tool(page,'palette');const m=page.locator('.tool-mount');
+ await m.locator('[name="contrast-fg"]').evaluate(el=>{(el as HTMLInputElement).value='#162e75';el.dispatchEvent(new Event('input',{bubbles:true}));});
+ await expect(m.locator('.contrast-result')).toContainText('1.00:1');
+ await m.getByRole('button',{name:'Suggest readable text',exact:true}).click();
+ await expect(m.locator('.contrast-result')).toContainText('Passes AA for normal text');
+});
+test('image slider supports keyboard changes and hands edited pixels to the presenter',async({page})=>{
+ await tool(page,'image');const m=page.locator('.tool-mount');
+ await m.getByRole('button',{name:'Try sample image',exact:true}).click();await m.locator('[name="crop"]').selectOption('square');
+ await m.locator('[name="comparison-view"]').selectOption('overlay');
+ const range=m.locator('[name="comparison-position"]');await range.focus();await range.press('ArrowRight');
+ await expect(m.locator('.comparison-position')).toHaveText('51%');
+ await expect(m.locator('.image-comparison')).toHaveAttribute('data-layout','overlay');
+ await m.getByRole('button',{name:'Frame this image',exact:true}).click();
+ await expect(page.locator('#active-tool-title')).toHaveText('Screenshot presenter');
+ await expect(page.locator('.tool-mount .image-dimensions')).toContainText('600 × 600 original');
+});
+test('large comparisons run separately, invalidate stale exports, and record processing time',async({page})=>{
+ await tool(page,'diff');const m=page.locator('.tool-mount');
+ await m.locator('[name="before"]').fill(Array.from({length:1500},(_,i)=>'line '+i).join('\n'));
+ await m.locator('[name="after"]').fill(Array.from({length:1500},(_,i)=>'line '+(i===700?'changed':i)).join('\n'));
+ await m.getByRole('button',{name:'Compare',exact:true}).click();await m.locator('[name="before"]').focus();
+ await expect(m.locator('.diff-summary')).toContainText('1 added · 1 removed');
+ console.log('1500-line worker compute ms:',await m.locator('.diff-summary').getAttribute('data-compute-ms'));
+ await expect(m.getByRole('button',{name:'Download comparison',exact:true})).toBeEnabled();
+ await m.locator('[name="before"]').fill('changed again');await expect(m.getByRole('button',{name:'Download comparison',exact:true})).toBeDisabled();
+
+});
+test('tool pages contain crawler-readable metadata and real 1200 by 630 PNG cards',async({page,request})=>{
+ for(const id of ['palette','mouse','image','text','screenshot','diff','file']){
+  const response=await request.get('/tools/'+id+'/');expect(response.status()).toBe(200);
+  const html=await response.text();expect(html).toContain('https://rlawoals0529.github.io/tools/'+id+'/card.png');
+  expect(html).toContain('<link rel="canonical" href="https://rlawoals0529.github.io/tools/'+id+'/">');
+  const card=await request.get('/tools/'+id+'/card.png');expect(card.status()).toBe(200);
+  const data=await card.body();expect(data.subarray(1,4).toString()).toBe('PNG');expect(data.readUInt32BE(16)).toBe(1200);expect(data.readUInt32BE(20)).toBe(630);
+ }
+ await page.goto('/tools/text/');await expect(page.locator('#active-tool-title')).toHaveText('Text inspector');
+ await expect(page).toHaveTitle('Text inspector — James Kim Tools');
+ await page.getByRole('button',{name:'Close tool',exact:true}).click();await expect(page).toHaveTitle('James Kim — Software Engineer');
+});
+test('offline access is opt-in, works after disconnection, and can be removed',async({page,context})=>{
+ test.setTimeout(60000);await page.goto('/');
+ expect(await page.evaluate(()=>navigator.serviceWorker.controller)).toBeNull();
+ await page.getByRole('button',{name:'Make tools available offline',exact:true}).click();
+ await expect(page.locator('.offline-status')).toContainText('offline copy is saved',{timeout:20000});
+ await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+ await context.setOffline(true);await page.goto('/tools/text/');
+ await expect(page.locator('#active-tool-title')).toHaveText('Text inspector');
+ await page.locator('.tool-mount [name="input"]').fill('b2ZmbGluZQ==');await expect(page.locator('.tool-mount .tool-result')).toHaveText('offline');
+ await context.setOffline(false);await page.getByRole('button',{name:'Remove offline copy',exact:true}).click();
+ await expect(page.locator('.offline-status')).toContainText('Offline copy removed');
+ expect(await page.evaluate(async()=> (await caches.keys()).filter(key=>key.startsWith('portfolio-toolbox-')).length)).toBe(0);
+ await page.getByRole('button',{name:'Clear saved favorites and recent tools',exact:true}).click();await expect(page.locator('.toolbox-recent')).not.toContainText('Text inspector');
+});
+
+test('a pending background comparison can be canceled',async({page})=>{
+ let intercepted=false,unblock:()=>void=()=>{};
+ await page.route('**/diff.worker-*.js',async route=>{intercepted=true;await new Promise<void>(resolve=>{unblock=resolve;});await route.abort();});
+ await tool(page,'diff');await expect.poll(()=>intercepted).toBe(true);
+ await page.locator('.tool-mount').getByRole('button',{name:'Cancel comparison',exact:true}).click();
+ await expect(page.locator('.diff-summary')).toContainText('canceled');unblock();
+});
+
+test('offline updates wait for an explicit reload and replace the cached version',async({page})=>{
+ test.setTimeout(60000);
+ const path='dist/sw.js',original=await readFile(path,'utf8');
+ try{
+  await page.goto('/tools/text/');
+  await page.getByRole('button',{name:'Make tools available offline',exact:true}).click();
+  await expect(page.locator('.offline-status')).toContainText('offline copy is saved',{timeout:20000});
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await page.locator('.tool-mount [name="input"]').fill('Y2hhbmdlZA==');await expect(page.locator('.tool-mount .tool-result')).toHaveText('changed');
+  const changed=original.replace(/const CACHE="[^"]+"/,'const CACHE="portfolio-toolbox-update-test"');
+  expect(changed).not.toBe(original);await writeFile(path,changed);
+  await page.getByRole('button',{name:'Check for an offline update',exact:true}).click();
+  await expect(page.locator('.offline-update')).toBeVisible({timeout:20000});
+  await expect(page.locator('.tool-mount .tool-result')).toHaveText('changed');
+  await page.getByRole('button',{name:'Reload to update',exact:true}).click();
+  await expect(page.locator('.tool-mount .tool-result')).toHaveText('Hello, world.',{timeout:20000});
+  expect(await page.evaluate(async()=> (await caches.keys()).includes('portfolio-toolbox-update-test'))).toBe(true);
+ }finally{
+  await writeFile(path,original);
+  await page.evaluate(async()=>{await(await navigator.serviceWorker.getRegistration('/'))?.unregister();for(const key of await caches.keys())if(key.startsWith('portfolio-toolbox-'))await caches.delete(key);}).catch(()=>{});
+ }
 });
