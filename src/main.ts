@@ -154,9 +154,6 @@ if (list && paletteToggle && paletteDropdown && paletteLabel && paletteChip) {
           .map(
             (t) => `<button class="swatch" type="button" data-theme="${t.id}">
               <span class="swatch-page" style="--swatch-accent: ${esc(t.accent)}" aria-hidden="true">
-                <span class="swatch-ink">Aa</span>
-                <span class="swatch-dot accent"></span>
-                <span class="swatch-dot second"></span>
               </span>
               <span class="swatch-name">${t.label}</span>
             </button>`,
