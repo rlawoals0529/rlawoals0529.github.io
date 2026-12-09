@@ -108,27 +108,6 @@ searchInput?.addEventListener("input", applyProjectFilters);
 
 
 
-/* ---- contact ------------------------------------------------------------------------------ */
-
-for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
-  button.addEventListener("click", async () => {
-    const value = button.dataset.copy;
-    const action = button.querySelector<HTMLElement>(".contact-action");
-    if (!value) return;
-
-    try {
-      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
-      await navigator.clipboard.writeText(value);
-      if (action) action.textContent = "Copied";
-      window.setTimeout(() => {
-        if (action) action.textContent = "Copy";
-      }, 1600);
-    } catch {
-      if (action) action.textContent = value;
-    }
-  });
-}
-
 /* ---- palette ------------------------------------------------------------------------------ */
 
 const store = createThemeStore(THEMES, "lapis-zenith", "portfolio:theme");
