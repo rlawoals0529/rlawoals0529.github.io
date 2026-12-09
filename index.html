@@ -76,18 +76,18 @@
       <div class="hero-copy">
         <p class="hero-kicker">Software engineer</p>
         <h1>James Kim<span class="name-period">.</span></h1>
-        <p class="hero-role">Full-stack &amp; AI applications</p>
-        <p class="lede">I build web applications, developer tools, and gaming projects with TypeScript, React, and Python.</p>
+        <p class="hero-role">Web applications &amp; AI tools</p>
+        <p class="lede">I build web apps, developer tools, and projects around gaming and computer peripherals.</p>
         <div class="hero-links"><a class="btn primary" href="#featured">View selected work <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/rlawoals0529">GitHub <span aria-hidden="true">↗</span></a></div>
         <p class="hero-status"><span class="availability-mark" aria-hidden="true"></span><span>Open to work</span></p>
       </div>
       <aside class="experience" aria-label="Experience">
         <p class="eyebrow">Experience / 2026</p>
         <h2>Software Engineer Intern</h2>
-        <p>Ironflow AI · AI-native ERP for manufacturing</p>
+        <p>Ironflow AI · Business software for manufacturing</p>
         <time>June – September 2026</time>
-        <p>Helped build an AI-native ERP for manufacturing, with work across product features, AI chat, and user workflows.</p>
-        <a href="#featured">View personal projects <span aria-hidden="true">↓</span></a>
+        <p>Helped build AI-powered business software for manufacturing teams, including AI chat and user workflows.</p>
+        <a href="#featured"><span class="experience-link-label">View personal projects</span><span aria-hidden="true">↓</span></a>
       </aside>
     </header>
     <div class="profile-strip"><span><strong>Ole Miss</strong> · Bachelor’s in Computer Science, May 2026</span><span>TypeScript / React / Python</span><span id="portfolio-summary"></span></div>
@@ -100,9 +100,50 @@
             <h2 id="featured-title">Selected projects</h2>
           </div>
         </div>
-        <p>Features, implementation details, source code, and demos.</p>
+        <p>What each project does, how it works, and where to try it.</p>
       </div>
       <div class="spotlight-grid" id="spotlight-grid"></div>
+    </section>
+
+
+    <section class="project-previews" id="previews" aria-labelledby="previews-title">
+      <div class="section-head"><div><p class="eyebrow">A closer look</p><h2 id="previews-title">Try a small part</h2></div><p>Try these features here, then open the full project to explore more.</p></div>
+      <div class="preview-grid">
+        <article class="preview-card">
+          <p class="eyebrow">Atlas / Sensitivity Lab</p><h3>Keep the same turn distance.</h3>
+          <p>Change games without changing how far your mouse travels for a full turn.</p>
+          <details class="project-preview" data-preview="atlas">
+            <summary><span class="preview-disclosure-label">Show more</span><span class="preview-plus" aria-hidden="true"></span></summary>
+            <div class="preview-body">
+              <p class="preview-note">Uses the same mouse DPI in both games. Matches the distance for a full turn; scoped aiming and mouse acceleration are not included.</p>
+              <div class="preview-fields">
+                <label>From game<select data-field="from"><option value="0.022">Counter-Strike 2</option><option value="0.07">VALORANT</option></select></label>
+                <label>To game<select data-field="to"><option value="0.07">VALORANT</option><option value="0.022">Counter-Strike 2</option></select></label>
+                <label>Mouse DPI<input data-field="dpi" type="number" min="1" max="100000" value="800" inputmode="numeric"></label>
+                <label>In-game sensitivity<input data-field="sensitivity" type="number" min="0.001" max="1000" step="0.001" value="1" inputmode="decimal"></label>
+              </div>
+              <div class="preview-tools"><button type="button" data-action="swap">Swap games</button><button type="button" data-action="reset">Reset</button></div><output class="preview-result" data-result aria-live="polite"></output>
+              <p class="preview-note">Game settings follow Atlas’s documented sources. VALORANT uses a community-sourced setting. Matching mouse travel may still feel different between games.</p>
+              <div class="preview-links"><a href="https://atlas.rlawoals0529.workers.dev/#sensitivity">Open Sensitivity Lab ↗</a><a href="https://github.com/rlawoals0529/atlas/blob/main/research/SENSITIVITY_CONVERSION.md">Method and sources ↗</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="preview-card">
+          <p class="eyebrow">decoder / Local tools</p><h3>See what’s inside a string.</h3>
+          <p>Turn encoded text into readable text, or organize JSON data. The full app can identify more formats.</p>
+          <details class="project-preview" data-preview="decoder">
+            <summary><span class="preview-disclosure-label">Show more</span><span class="preview-plus" aria-hidden="true"></span></summary>
+            <div class="preview-body">
+              <label class="preview-mode">Read as<select data-field="mode"><option value="base64">Base64 encoded text</option><option value="json">JSON data</option></select></label>
+              <label class="preview-input-label">Input<textarea data-field="input" rows="3" maxlength="4096" spellcheck="false">SGVsbG8sIHdvcmxkLg==</textarea></label>
+              <div class="preview-tools"><button type="button" class="preview-example">Load example</button><button type="button" data-action="clear">Clear input</button></div>
+              <p class="preview-note">Up to 4,096 characters. Your input stays on this page.</p>
+              <output class="preview-result preview-code" data-result aria-live="polite"></output>
+              <div class="preview-links"><a href="https://rlawoals0529.github.io/decoder/">Open decoder ↗</a><a href="https://github.com/rlawoals0529/decoder">View source ↗</a></div>
+            </div>
+          </details>
+        </article>
+      </div>
     </section>
 
     <main id="work" tabindex="-1">
@@ -111,7 +152,7 @@
           
           <div>
             <p class="eyebrow">Project index</p>
-            <h2>Explore everything</h2>
+            <h2>Browse projects</h2>
           </div>
         </div>
         <p id="counts" role="status" aria-live="polite"></p>
@@ -144,8 +185,8 @@
 
       <section class="project-section" data-project-section>
         <div class="project-subhead">
-          <h3>Source-first projects</h3>
-          <p>Libraries, tools, experiments, and work where the implementation is the main artifact.</p>
+          <h3>Tools and experiments</h3>
+          <p>Code libraries and other projects you can explore on GitHub.</p>
         </div>
         <div class="grid" id="rest-grid"></div>
       </section>

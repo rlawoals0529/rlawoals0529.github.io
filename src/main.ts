@@ -285,3 +285,18 @@ if ('IntersectionObserver' in window) {
     if (section) sectionObserver.observe(section);
   }
 }
+
+/* Load the working excerpts only when a visitor expands them. */
+for (const preview of document.querySelectorAll<HTMLDetailsElement>('.project-preview')) {
+  let mounting: Promise<void> | undefined;
+  preview.addEventListener('toggle', () => {
+    const label = preview.querySelector('.preview-disclosure-label');
+    if (label) label.textContent = preview.open ? 'Show less' : 'Show more';
+    if (!preview.open || mounting) return;
+    mounting = import('./previews').then(({ mountPreview }) => mountPreview(preview)).catch(() => {
+      mounting = undefined;
+      const result = preview.querySelector('[data-result]');
+      if (result) result.textContent = 'Preview could not load. Close and reopen to retry, or use the full project link.';
+    });
+  });
+}

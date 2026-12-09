@@ -285,3 +285,43 @@ test('animations can be paused and resumed across reloads', async ({ page }) => 
   await page.getByRole('button', { name: 'Resume animations', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-motion','playing');
 });
+
+test('Atlas excerpt converts sensitivity, rejects invalid values, and collapses with keyboard', async ({ page }) => {
+  await ready(page);
+  const preview = page.locator('[data-preview="atlas"]');
+  await preview.locator('summary').click();
+  await expect(preview.locator('[data-result]')).toHaveText('0.3143 target sensitivity\n51.95 cm per full turn');
+  await preview.locator('[data-field="dpi"]').fill('1600');
+  await expect(preview.locator('[data-result]')).toContainText('25.98 cm per full turn');
+  await preview.getByRole('button', {name:'Swap games',exact:true}).click();
+  await expect(preview.locator('[data-result]')).toContainText('25.98 cm per full turn');
+  await preview.getByRole('button', {name:'Reset',exact:true}).click();
+  await expect(preview.locator('[data-field="dpi"]')).toHaveValue('800');
+  await preview.locator('[data-field="dpi"]').fill('0');
+  await expect(preview.locator('[data-result]')).toHaveAttribute('data-error','true');
+  await preview.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(preview).not.toHaveAttribute('open','');
+  await expect(preview.locator('summary')).toContainText('Show more');
+});
+test('decoder excerpt handles text, JSON, malformed input, and literal markup locally', async ({ page }) => {
+  await ready(page);
+  const preview = page.locator('[data-preview="decoder"]');
+  await preview.locator('summary').click();
+  await expect(preview.locator('[data-result]')).toHaveText('Hello, world.');
+  await preview.locator('[data-field="input"]').fill('not valid!');
+  await expect(preview.locator('[data-result]')).toHaveAttribute('data-error','true');
+  await preview.locator('[data-field="mode"]').selectOption('json');
+  await preview.getByRole('button', {name:'Load example'}).click();
+  await expect(preview.locator('[data-result]')).toContainText('"local": true');
+  await preview.locator('[data-field="input"]').fill('{"value":"<img src=x onerror=alert(1)>"}');
+  await expect(preview.locator('[data-result]')).toContainText('<img src=x onerror=alert(1)>');
+  await expect(preview.locator('[data-result] img')).toHaveCount(0);
+  await preview.getByRole('button', {name:'Clear input',exact:true}).click();
+  await expect(preview.locator('[data-field="input"]')).toHaveValue('');
+  await expect(preview.locator('[data-result]')).toHaveText('Enter a value to see its contents.');
+  for (const width of [1440,768,390]) {
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
