@@ -259,3 +259,29 @@ test("the server under test is this app, not another app on the same port", asyn
    */
   await expect(page).toHaveTitle(/James Kim/);
 });
+
+test('reading layout persists and filtering works in list view', async ({ page }) => {
+  await ready(page);
+  await page.getByRole('button', { name: 'List view', exact: true }).click();
+  await expect(page.locator('#work')).toHaveAttribute('data-view','list');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'List view', exact: true })).toHaveAttribute('aria-pressed','true');
+  await page.locator('#project-search').fill('Ariadne');
+  await expect(page.locator('.card:visible')).toHaveCount(1);
+  for (const width of [1440,768,390]) {
+    await page.setViewportSize({width,height:900});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await page.getByRole('button', { name: 'Grid view', exact: true }).click();
+  await expect(page.locator('#work')).toHaveAttribute('data-view','grid');
+});
+test('animations can be paused and resumed across reloads', async ({ page }) => {
+  await ready(page);
+  await page.getByRole('button', { name: 'Pause animations', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion','paused');
+  await expect(page.locator('.hero-copy')).toHaveCSS('animation-name','none');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Resume animations', exact: true })).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('button', { name: 'Resume animations', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-motion','playing');
+});
