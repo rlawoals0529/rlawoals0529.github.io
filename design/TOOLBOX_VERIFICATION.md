@@ -6,7 +6,9 @@ Implementation reference: PR #21, first tested code revision c9323fecea68e25aa1c
 - Typecheck and production build passed.
 - 33 unit tests passed, including contrast reference ratios, readable foreground selection, larger comparison bounds, and existing file/conversion checks.
 - First browser run: 52 tests passed (2.7 minutes).
-- Large comparison measurement: 1,500 lines per side, 26.9 ms of worker processing.
+- Final acceptance run: 53 browser tests passed (2.8 minutes), including the two-version offline update fixture, on revision 28ed78957066b58a5334e002f4eabee9361d0887.
+- Final acceptance CI: https://github.com/rlawoals0529/rlawoals0529.github.io/actions/runs/48214493825
+- Large comparison measurement: 1,500 lines per side, 26.9 ms in the first recorded run and 16.0 ms in the final acceptance run.
 - Measurement came from a hosted Chromium worker run on a GitHub Actions runner. It is a single-run processing measurement, not a cross-device benchmark or end-to-end UI latency guarantee.
 - Build generated seven static tool pages with crawler-readable titles, descriptions, canonical URLs, and 1200 × 630 PNG social cards.
 - Static offline package: 22 files, 651,998 bytes in the first recorded build. Later code revisions change the byte count and cache version.

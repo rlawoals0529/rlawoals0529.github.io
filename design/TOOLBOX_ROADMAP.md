@@ -17,7 +17,7 @@ Build and maintain a polished, factual portfolio with useful browser tools. Keep
 - [x] Dedicated static tool pages with crawlable metadata and generated PNG share cards.
 - [x] Background comparison worker, larger bounded inputs, cancellation, stale-output protection and measured processing time.
 - [x] Opt-in offline resources with explicit update/reload, removal, and separate saved-preference clearing.
-- Validation and release evidence: [TOOLBOX_VERIFICATION.md](TOOLBOX_VERIFICATION.md). The continuation branch is still in final validation until PR #21 is merged.
+- Validation and release evidence: [TOOLBOX_VERIFICATION.md](TOOLBOX_VERIFICATION.md). PR #21 contains the validated continuation release and its exact merge revision.
 
 ## Completion gates
 - Typecheck/build, unit tests, browser workflows and relevant contrast checks.
