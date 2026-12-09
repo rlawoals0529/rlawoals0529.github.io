@@ -1,5 +1,6 @@
 import "./professional.css";
 import "./atmosphere.css";
+import "./toolbox";
 import projects from "./projects.json";
 import palettes from "./theme/palettes.json";
 import { grid, esc } from "./render";
@@ -105,13 +106,7 @@ for (const button of filterButtons) {
 
 searchInput?.addEventListener("input", applyProjectFilters);
 
-document.addEventListener("keydown", (event) => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-    event.preventDefault();
-    searchInput?.focus();
-    searchInput?.scrollIntoView({ block: "center", behavior: "auto" });
-  }
-});
+
 
 /* ---- contact ------------------------------------------------------------------------------ */
 

@@ -55,6 +55,8 @@
     <div class="nav-actions">
       <a class="nav-link nav-section" href="#featured">Featured</a>
       <a class="nav-link nav-section" href="#work">All work</a>
+      <a class="nav-link nav-section" href="#toolbox">Toolbox</a>
+      <button type="button" class="nav-link site-search-open" id="site-search-open" title="Search projects and tools (Ctrl or Command K)">Search</button>
       <a class="nav-link" href="https://github.com/rlawoals0529" rel="me">GitHub</a>
       <button class="nav-link palette-toggle" id="palette-toggle" type="button" aria-expanded="false" aria-controls="palette-dropdown">
         <span class="palette-toggle-chip" id="palette-toggle-chip" aria-hidden="true"></span>
@@ -79,6 +81,7 @@
         <p class="hero-role">Web applications &amp; AI tools</p>
         <p class="lede">I build web apps, developer tools, and projects around gaming and computer peripherals.</p>
         <div class="hero-links"><a class="btn primary" href="#featured">View selected work <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/rlawoals0529">GitHub <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-tool-link"><a href="#toolbox">Or try a useful tool <span aria-hidden="true">↓</span></a></p>
         <p class="hero-status"><span class="availability-mark" aria-hidden="true"></span><span>Open to work</span></p>
       </div>
       <aside class="experience" aria-label="Experience">
@@ -135,6 +138,7 @@
             <summary><span class="preview-disclosure-label">Show more</span><span class="preview-plus" aria-hidden="true"></span></summary>
             <div class="preview-body">
               <label class="preview-mode">Read as<select data-field="mode"><option value="base64">Base64 encoded text</option><option value="json">JSON data</option></select></label>
+              <label>Choose an example<select data-field="example"><option value="auto">Example for selected format</option><option value="greeting">A short greeting</option><option value="unicode">Text with accents</option><option value="encoded-json">Encoded project settings</option><option value="settings">Project settings as JSON</option><option value="list">A list of projects</option><option value="nested">Nested settings</option></select></label>
               <label class="preview-input-label">Input<textarea data-field="input" rows="3" maxlength="4096" spellcheck="false">SGVsbG8sIHdvcmxkLg==</textarea></label>
               <div class="preview-tools"><button type="button" class="preview-example">Load example</button><button type="button" data-action="clear">Clear input</button></div>
               <p class="preview-note">Up to 4,096 characters. Your input stays on this page.</p>
@@ -145,6 +149,8 @@
         </article>
       </div>
     </section>
+
+    <section class="toolbox" id="toolbox" aria-labelledby="toolbox-title"></section>
 
     <main id="work" tabindex="-1">
       <div class="section-head explorer-head">
