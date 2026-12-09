@@ -178,13 +178,13 @@ test("palette picker is a disclosure and the choice survives a reload", async ({
   const before = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await page.locator('.swatch[data-theme="sakura-lake"]').click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "sakura-lake");
-  await expect(page.locator("#palette-toggle-label")).toHaveText("Sakura Lake");
+  await expect(page.locator("#palette-toggle-label")).toHaveText("Amber");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe(before);
   expect(await page.evaluate(() => document.documentElement.style.colorScheme)).toBe("light");
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "sakura-lake");
-  await expect(page.locator("#palette-toggle-label")).toHaveText("Sakura Lake");
+  await expect(page.locator("#palette-toggle-label")).toHaveText("Amber");
   await expect(page.locator("#palette-dropdown")).toBeHidden();
 });
 

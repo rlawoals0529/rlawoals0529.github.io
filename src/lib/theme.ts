@@ -110,8 +110,8 @@ export function grouped(
 ): { scheme: "dark" | "light"; label: string; themes: Theme[] }[] {
   return (
     [
-      { scheme: "dark" as const, label: "Night" },
-      { scheme: "light" as const, label: "Day" },
+      { scheme: "dark" as const, label: "Dark" },
+      { scheme: "light" as const, label: "Light" },
     ] as const
   )
     .map((g) => ({ ...g, themes: themes.filter((t) => t.scheme === g.scheme) }))

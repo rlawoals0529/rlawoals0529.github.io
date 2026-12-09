@@ -1,7 +1,7 @@
 [
   {
     "id": "sunrise",
-    "label": "Sunrise",
+    "label": "Peach & Rose",
     "scheme": "light",
     "stops": [
       "#FEE2CE",
@@ -13,7 +13,7 @@
   },
   {
     "id": "cloud-line",
-    "label": "Cloud Line",
+    "label": "Sky & Lilac",
     "scheme": "light",
     "stops": [
       "#B7E3FB",
@@ -25,7 +25,7 @@
   },
   {
     "id": "cruising",
-    "label": "Cruising",
+    "label": "Azure",
     "scheme": "light",
     "stops": [
       "#64C5FC",
@@ -37,7 +37,7 @@
   },
   {
     "id": "stratosphere",
-    "label": "Stratosphere",
+    "label": "Periwinkle",
     "scheme": "dark",
     "stops": [
       "#6F96F0",
@@ -49,7 +49,7 @@
   },
   {
     "id": "karman-line",
-    "label": "Karman Line",
+    "label": "Ocean Blue",
     "scheme": "dark",
     "stops": [
       "#21569E",
@@ -61,7 +61,7 @@
   },
   {
     "id": "low-orbit",
-    "label": "Low Orbit",
+    "label": "Midnight Blue",
     "scheme": "dark",
     "stops": [
       "#1C458E",
@@ -73,7 +73,7 @@
   },
   {
     "id": "pleiades",
-    "label": "Pleiades",
+    "label": "Deep Indigo",
     "scheme": "dark",
     "stops": [
       "#443784",
@@ -85,7 +85,7 @@
   },
   {
     "id": "andromeda",
-    "label": "Andromeda",
+    "label": "Ink Blue",
     "scheme": "dark",
     "stops": [
       "#283167",
@@ -97,7 +97,7 @@
   },
   {
     "id": "pale-dawn-mist",
-    "label": "Pale Dawn Mist",
+    "label": "Mauve Gray",
     "scheme": "dark",
     "stops": [
       "#4A4349",
@@ -109,7 +109,7 @@
   },
   {
     "id": "drifting-petal-light",
-    "label": "Drifting Petal Light",
+    "label": "Dusty Rose",
     "scheme": "dark",
     "stops": [
       "#5B4D5E",
@@ -121,7 +121,7 @@
   },
   {
     "id": "young-tea",
-    "label": "Young Tea & Sunlight",
+    "label": "Olive Green",
     "scheme": "dark",
     "stops": [
       "#264234",
@@ -133,7 +133,7 @@
   },
   {
     "id": "clear-morning-cyan",
-    "label": "Clear Morning Cyan",
+    "label": "Teal",
     "scheme": "dark",
     "stops": [
       "#123F52",
@@ -145,7 +145,7 @@
   },
   {
     "id": "lapis-zenith",
-    "label": "Lapis Zenith",
+    "label": "Cobalt",
     "scheme": "dark",
     "stops": [
       "#091336",
@@ -157,7 +157,7 @@
   },
   {
     "id": "wisteria-twilight",
-    "label": "Wisteria Twilight",
+    "label": "Muted Lavender",
     "scheme": "dark",
     "stops": [
       "#2A2246",
@@ -169,7 +169,7 @@
   },
   {
     "id": "osmanthus-gold",
-    "label": "Osmanthus Gold",
+    "label": "Ochre",
     "scheme": "dark",
     "stops": [
       "#3D291C",
@@ -181,7 +181,7 @@
   },
   {
     "id": "madder-crimson-dusk",
-    "label": "Madder Crimson Dusk",
+    "label": "Brick Red",
     "scheme": "dark",
     "stops": [
       "#291522",
@@ -193,91 +193,91 @@
   },
   {
     "id": "amethyst-yokai",
-    "label": "Amethyst Yokai",
+    "label": "Crimson",
     "accent": "#d1364a",
     "scheme": "dark"
   },
   {
     "id": "cherry-blossom-dusk",
-    "label": "Cherry Blossom Dusk",
+    "label": "Berry",
     "accent": "#c2477a",
     "scheme": "light"
   },
   {
     "id": "coral-horizon",
-    "label": "Coral Horizon",
+    "label": "Coral",
     "accent": "#ff8f6b",
     "scheme": "dark"
   },
   {
     "id": "falling-stars",
-    "label": "Falling Stars",
+    "label": "Slate Blue",
     "accent": "#6f7fd6",
     "scheme": "light"
   },
   {
     "id": "moonlit-skyline",
-    "label": "Moonlit Skyline",
+    "label": "Gold",
     "accent": "#e0a13f",
     "scheme": "light"
   },
   {
     "id": "moonlit-village",
-    "label": "Moonlit Village",
+    "label": "Steel Blue",
     "accent": "#6fa4e8",
     "scheme": "dark"
   },
   {
     "id": "neko-lantern",
-    "label": "Neko Lantern",
+    "label": "Terracotta",
     "accent": "#d9663f",
     "scheme": "light"
   },
   {
     "id": "plushie-pink",
-    "label": "Plushie Pink",
+    "label": "Orchid",
     "accent": "#d94f9e",
     "scheme": "light"
   },
   {
     "id": "rain-lantern",
-    "label": "Rain Lantern",
+    "label": "Orange",
     "accent": "#ff7a4d",
     "scheme": "dark"
   },
   {
     "id": "rooftop-dusk",
-    "label": "Rooftop Dusk",
+    "label": "Rose",
     "accent": "#f2789e",
     "scheme": "dark"
   },
   {
     "id": "sakura-lake",
-    "label": "Sakura Lake",
+    "label": "Amber",
     "accent": "#e0932c",
     "scheme": "light"
   },
   {
     "id": "sakura-road",
-    "label": "Sakura Road",
+    "label": "Magenta",
     "accent": "#e0559c",
     "scheme": "light"
   },
   {
     "id": "starfall-dusk",
-    "label": "Starfall Dusk",
+    "label": "Coral Red",
     "accent": "#ff5f78",
     "scheme": "dark"
   },
   {
     "id": "twilight-comet",
-    "label": "Twilight Comet",
+    "label": "Violet",
     "accent": "#8b7cf6",
     "scheme": "dark"
   },
   {
     "id": "wisteria-alley",
-    "label": "Wisteria Alley",
+    "label": "Lavender",
     "accent": "#8b6fd1",
     "scheme": "light"
   }
