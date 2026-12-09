@@ -36,7 +36,7 @@ const SPOTLIGHTS: Spotlight[] = [
     summary:
       "Checks public sites for a username, reports the evidence behind each result, and compares up to six usernames.",
     stack: "React 19 · TypeScript · Vite · Cloudflare Workers",
-    scope: "Search model · source adapters · comparison UX · Worker",
+    scope: "Username checks · evidence · side-by-side comparisons",
     problem:
       "Username-finding tools are useful, but broad profile checks are noisy. A page that happens to load should not automatically count as proof that the account belongs to the username being searched.",
     decisions: [
@@ -54,9 +54,9 @@ const SPOTLIGHTS: Spotlight[] = [
     name: "sidereal",
     eyebrow: "Real-time visualization",
     summary:
-      "Maps Wikimedia edits, earthquakes, ISS position, and aurora forecasts to a shared WebGL visualization.",
+      "Shows Wikipedia edits, earthquakes, the space station’s position, and aurora forecasts on an interactive globe.",
     stack: "Cloudflare Workers · Durable Objects · WebSockets · WebGL",
-    scope: "Realtime feeds · provenance rules · WebGL · shared presence",
+    scope: "Live events · source information · interactive globe",
     problem:
       "A real-time visualization gets less trustworthy when decorative effects are visually indistinguishable from actual events.",
     decisions: [
@@ -76,7 +76,7 @@ const SPOTLIGHTS: Spotlight[] = [
     summary:
       "Analyzes Steam libraries from local files or public profiles, with playtime views, comparisons, and share-card exports.",
     stack: "TypeScript · React · Vite · Cloudflare Workers",
-    scope: "Local parsing · privacy boundaries · sharing UX · Worker API",
+    scope: "Steam library imports · playtime · comparisons · share cards",
     problem:
       "The easiest way to analyze a game library is not necessarily the most private, and Steam's local files and public API expose different kinds of information.",
     decisions: [
@@ -105,14 +105,13 @@ export function renderSpotlights(): string {
           </div>
           <h3>${esc(project.name)}</h3>
           <p class="spotlight-summary">${esc(project.summary)}</p>
-          <p class="spotlight-scope"><span>Built across</span> ${esc(project.scope)}</p>
-          <p class="spotlight-stack">${esc(project.stack)}</p>
+          <p class="spotlight-scope"><span>Includes</span> ${esc(project.scope)}</p>
         </div>
 
         
 
         <details class="spotlight-details">
-          <summary>Open case notes <span aria-hidden="true">+</span></summary>
+          <summary>How it works <span aria-hidden="true">+</span></summary>
           <div class="case-notes">
             <section>
               <span class="case-label">Problem</span>
@@ -126,14 +125,14 @@ export function renderSpotlights(): string {
             </section>
             <section class="case-takeaway">
               <span class="case-label">Implementation</span>
-              <p>${esc(project.takeaway)}</p>
+              <p>${esc(project.takeaway)}</p><p class="spotlight-stack">${esc(project.stack)}</p>
             </section>
           </div>
         </details>
 
         <div class="spotlight-actions">
           <a href="${esc(project.demo)}">Open project <span aria-hidden="true">&#8599;</span></a>
-          <a href="${esc(project.repo)}">Source <span aria-hidden="true">&#8599;</span></a>
+          <a href="${esc(project.repo)}">View code <span aria-hidden="true">&#8599;</span></a>
         </div>
       </article>`;
     },
