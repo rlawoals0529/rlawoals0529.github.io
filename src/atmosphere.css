@@ -28,3 +28,7 @@
 @media(prefers-reduced-motion:no-preference){.hero::after{animation:horizon 14s ease-in-out infinite alternate}.availability-mark{animation:breathe 4s ease-in-out infinite}.sky-marks i{animation:breathe 5s ease-in-out infinite}.sky-marks i:nth-child(2n){animation-delay:1s}}
 @keyframes horizon{from{transform:translateY(0) rotate(-14deg);opacity:.55}to{transform:translateY(-12px) rotate(-11deg);opacity:1}}@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
 @media(max-width:680px){.hero{min-height:0}.hero::after{width:90%;top:44%;right:-5%;height:130px}.experience{padding:20px}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Keep the decorative sky inside its layout region at every breakpoint. */
+.hero{overflow:clip;overflow-clip-margin:8px}.hero::before{inset:0}.hero::after{right:0}
+[data-theme="stratosphere"]{--muted:#F5F5FC}
