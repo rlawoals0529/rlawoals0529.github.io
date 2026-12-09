@@ -1,4 +1,5 @@
 import {test,expect,type Download} from '@playwright/test';
+import {readFile,writeFile} from 'node:fs/promises';
 import {probeContrast,describeFailures} from './contrast-probe';
 import themes from '../src/theme/palettes.json' with {type:'json'};
 async function pngSize(download:Download) {
@@ -160,4 +161,27 @@ test('a pending background comparison can be canceled',async({page})=>{
  await tool(page,'diff');await expect.poll(()=>intercepted).toBe(true);
  await page.locator('.tool-mount').getByRole('button',{name:'Cancel comparison',exact:true}).click();
  await expect(page.locator('.diff-summary')).toContainText('canceled');unblock();
+});
+
+test('offline updates wait for an explicit reload and replace the cached version',async({page})=>{
+ test.setTimeout(60000);
+ const path='dist/sw.js',original=await readFile(path,'utf8');
+ try{
+  await page.goto('/tools/text/');
+  await page.getByRole('button',{name:'Make tools available offline',exact:true}).click();
+  await expect(page.locator('.offline-status')).toContainText('offline copy is saved',{timeout:20000});
+  await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await page.locator('.tool-mount [name="input"]').fill('Y2hhbmdlZA==');await expect(page.locator('.tool-mount .tool-result')).toHaveText('changed');
+  const changed=original.replace(/const CACHE="[^"]+"/,'const CACHE="portfolio-toolbox-update-test"');
+  expect(changed).not.toBe(original);await writeFile(path,changed);
+  await page.getByRole('button',{name:'Check for an offline update',exact:true}).click();
+  await expect(page.locator('.offline-update')).toBeVisible({timeout:20000});
+  await expect(page.locator('.tool-mount .tool-result')).toHaveText('changed');
+  await page.getByRole('button',{name:'Reload to update',exact:true}).click();
+  await expect(page.locator('.tool-mount .tool-result')).toHaveText('Hello, world.',{timeout:20000});
+  expect(await page.evaluate(async()=> (await caches.keys()).includes('portfolio-toolbox-update-test'))).toBe(true);
+ }finally{
+  await writeFile(path,original);
+  await page.evaluate(async()=>{await(await navigator.serviceWorker.getRegistration('/'))?.unregister();for(const key of await caches.keys())if(key.startsWith('portfolio-toolbox-'))await caches.delete(key);}).catch(()=>{});
+ }
 });
