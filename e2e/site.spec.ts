@@ -293,6 +293,10 @@ test('Atlas excerpt converts sensitivity, rejects invalid values, and collapses 
   await expect(preview.locator('[data-result]')).toHaveText('0.3143 target sensitivity\n51.95 cm per full turn');
   await preview.locator('[data-field="dpi"]').fill('1600');
   await expect(preview.locator('[data-result]')).toContainText('25.98 cm per full turn');
+  await preview.getByRole('button', {name:'Swap games',exact:true}).click();
+  await expect(preview.locator('[data-result]')).toContainText('25.98 cm per full turn');
+  await preview.getByRole('button', {name:'Reset',exact:true}).click();
+  await expect(preview.locator('[data-field="dpi"]')).toHaveValue('800');
   await preview.locator('[data-field="dpi"]').fill('0');
   await expect(preview.locator('[data-result]')).toHaveAttribute('data-error','true');
   await preview.locator('summary').focus();
@@ -313,6 +317,9 @@ test('decoder excerpt handles text, JSON, malformed input, and literal markup lo
   await preview.locator('[data-field="input"]').fill('{"value":"<img src=x onerror=alert(1)>"}');
   await expect(preview.locator('[data-result]')).toContainText('<img src=x onerror=alert(1)>');
   await expect(preview.locator('[data-result] img')).toHaveCount(0);
+  await preview.getByRole('button', {name:'Clear input',exact:true}).click();
+  await expect(preview.locator('[data-field="input"]')).toHaveValue('');
+  await expect(preview.locator('[data-result]')).toHaveText('Enter a value to see its contents.');
   for (const width of [1440,768,390]) {
     await page.setViewportSize({width,height:900});
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
