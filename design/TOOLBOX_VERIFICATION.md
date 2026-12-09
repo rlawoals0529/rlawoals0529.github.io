@@ -30,3 +30,13 @@ Implementation reference: PR #21, first tested code revision c9323fecea68e25aa1c
 - Image handoff is limited to 10 MiB of encoded PNG; large images may need a smaller export width.
 - The contrast checker evaluates solid pairs; it does not certify a whole gradient or page.
 - Social cards are generated locally during the build; actual previews in external social networks depend on those networks' caches.
+
+## Everyday essentials acceptance
+- PR #22 implementation revision: 10b2eb969bc3399267b352a2f7c6a7b8816c7a96.
+- CI: https://github.com/rlawoals0529/rlawoals0529.github.io/actions/runs/48215646923.
+- 63 browser tests and 37 unit tests passed, including the existing continuation workflows.
+- Added test coverage for Unicode counts, list cleanup, reference unit conversions, random-password constraints, executable URL rejection, literal URL parameter rendering, category/compact browsing, demo images, and duplicate source-link removal.
+- Each new tool was checked at mobile widths and across all 31 themes.
+- Build output: 11 static tool pages and PNG share cards; offline package 30 files / 964,842 bytes in this recorded build.
+- Six starting cards are shown initially. Search, categories, favorites and Show all reveal the rest; compact layout is available for a shorter list.
+- Passwords are generated only on explicit request with Web Crypto randomness and rejection sampling; generated values are not persisted.

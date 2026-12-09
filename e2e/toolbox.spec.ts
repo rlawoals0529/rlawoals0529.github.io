@@ -9,8 +9,8 @@ async function pngSize(download:Download) {
  return {width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)};
 }
 async function tool(page:import('@playwright/test').Page,id:string){await page.goto('/?tool='+id+'#toolbox');await expect(page.locator('.tool-mount .tool-status')).toHaveCount(1);}
-test('all seven tools have direct links, favorites, recent tools, and combined search',async({page})=>{
- await page.goto('/');await expect(page.locator('.tool-tile')).toHaveCount(7);
+test('tools have direct links, favorites, recent tools, and combined search',async({page})=>{
+ await page.goto('/');await expect(page.locator('.tool-tile')).toHaveCount(6);
  await page.getByRole('button',{name:'Pin Palette playground',exact:true}).click();
  await page.reload();await expect(page.getByRole('button',{name:'Unpin Palette playground',exact:true})).toHaveAttribute('aria-pressed','true');
  await page.keyboard.press('Control+k');const dialog=page.getByRole('dialog',{name:'Find a project or tool'});
@@ -129,7 +129,7 @@ test('large comparisons run separately, invalidate stale exports, and record pro
 
 });
 test('tool pages contain crawler-readable metadata and real 1200 by 630 PNG cards',async({page,request})=>{
- for(const id of ['palette','mouse','image','text','screenshot','diff','file']){
+ for(const id of ['palette','mouse','image','text','screenshot','diff','file','cleanup','units','password','url']){
   const response=await request.get('/tools/'+id+'/');expect(response.status()).toBe(200);
   const html=await response.text();expect(html).toContain('https://rlawoals0529.github.io/tools/'+id+'/card.png');
   expect(html).toContain('<link rel="canonical" href="https://rlawoals0529.github.io/tools/'+id+'/">');
@@ -184,4 +184,44 @@ test('offline updates wait for an explicit reload and replace the cached version
   await writeFile(path,original);
   await page.evaluate(async()=>{await(await navigator.serviceWorker.getRegistration('/'))?.unregister();for(const key of await caches.keys())if(key.startsWith('portfolio-toolbox-'))await caches.delete(key);}).catch(()=>{});
  }
+});
+
+test('catalog expands on demand, filters categories, and offers a compact view',async({page})=>{
+ await page.goto('/');await expect(page.locator('.tool-tile')).toHaveCount(6);
+ await page.getByRole('button',{name:'Show all 11 tools',exact:true}).click();await expect(page.locator('.tool-tile')).toHaveCount(11);
+ await page.locator('#tool-category').selectOption('Everyday');await expect(page.locator('.tool-tile')).toHaveCount(3);
+ await page.getByRole('button',{name:'Compact list',exact:true}).click();await expect(page.locator('.toolbox-catalog')).toHaveClass(/is-compact/);
+ await page.setViewportSize({width:390,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+test('image tools open with a labeled demo and source details avoid duplicated links',async({page})=>{
+ await tool(page,'screenshot');await expect(page.locator('.image-origin')).toContainText('Demo image');
+ await expect(page.locator('.image-dimensions')).toContainText('960 × 600 original');
+ await page.locator('.tool-provenance summary').click();await expect(page.locator('.tool-source a')).toHaveCount(1);
+});
+test('text cleanup provides counts and useful transformations',async({page})=>{
+ await tool(page,'cleanup');const m=page.locator('.tool-mount');
+ await m.locator('[name="input"]').fill(' apple \nbanana\napple');
+ await m.getByRole('button',{name:'Use result as input',exact:true}).click();
+ await m.locator('[name="action"]').selectOption('deduplicate');await expect(m.locator('.tool-result')).toHaveText('apple\nbanana');
+ await expect(m.locator('.text-counts')).toContainText('Words');await m.getByRole('button',{name:'Clear',exact:true}).click();await expect(m.locator('[name="input"]')).toHaveValue('');
+});
+test('everyday unit conversion handles temperature and binary file sizes',async({page})=>{
+ await tool(page,'units');const m=page.locator('.tool-mount');
+ await m.locator('[name="category"]').selectOption('temperature');await m.locator('[name="from"]').selectOption('F');await m.locator('[name="to"]').selectOption('C');await m.locator('[name="amount"]').fill('32');await expect(m.locator('.tool-result')).toHaveText('0 Celsius');
+ await m.locator('[name="category"]').selectOption('data');await m.locator('[name="from"]').selectOption('MiB');await m.locator('[name="to"]').selectOption('B');await m.locator('[name="amount"]').fill('1');await expect(m.locator('.tool-result')).toContainText('1,048,576');
+});
+test('password generation is explicit and clears when options change',async({page})=>{
+ await tool(page,'password');const m=page.locator('.tool-mount');await expect(m.locator('[name="output"]')).toHaveValue('');
+ await m.getByRole('button',{name:'Generate password',exact:true}).click();expect((await m.locator('[name="output"]').inputValue()).length).toBe(20);
+ await m.getByRole('button',{name:'Show password',exact:true}).click();await expect(m.locator('[name="output"]')).toHaveAttribute('type','text');
+ await m.locator('[name="length"]').fill('24');await m.locator('[name="length"]').blur();await expect(m.locator('[name="output"]')).toHaveValue('');
+});
+test('URL cleanup preserves useful parameters and renders hostile text literally',async({page})=>{
+ await tool(page,'url');const m=page.locator('.tool-mount');await m.locator('[name="input"]').fill('https://example.com/?q=%3Cimg%20src=x%3E&utm_source=test#results');
+ await expect(m.locator('.tool-result')).not.toContainText('utm_source');
+ await m.locator('summary').click();await expect(m.locator('.url-parameter-list')).toContainText('<img src=x>');await expect(m.locator('.url-parameter-list img')).toHaveCount(0);
+});
+for(const id of ['cleanup','units','password','url'])test(id+' fits small screens and retains theme contrast',async({page})=>{
+ await tool(page,id);for(const width of [1440,768,390]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+ await page.setViewportSize({width:1280,height:900});const probe=await probeContrast(page,themes);expect(probe.failures,describeFailures(probe.failures)).toEqual([]);
 });
