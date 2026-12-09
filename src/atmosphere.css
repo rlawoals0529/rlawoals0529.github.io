@@ -29,6 +29,9 @@
 @keyframes horizon{from{transform:translateY(0) rotate(-14deg);opacity:.55}to{transform:translateY(-12px) rotate(-11deg);opacity:1}}@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
 @media(max-width:680px){.hero{min-height:0}.hero::after{width:90%;top:44%;right:-5%;height:130px}.experience{padding:20px}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* Keep the decorative sky inside its layout region at every breakpoint. */
-.hero{overflow:clip;overflow-clip-margin:8px}.hero::before{inset:0}.hero::after{right:0}
+/* Fade the sky into the page without clipping text or focus rings. */
+.hero{overflow:visible}
+.hero::before{inset:0;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);background:radial-gradient(ellipse at 76% 58%,color-mix(in srgb,var(--atmosphere-light,var(--accent)) 22%,transparent),transparent 68%),radial-gradient(ellipse at 34% 28%,color-mix(in srgb,var(--atmosphere-top,var(--accent)) 18%,transparent),transparent 72%)}
+.hero::after{right:5%;width:50%}
+@media(max-width:680px){.hero::after{width:82%;right:8%}}
 [data-theme="stratosphere"]{--muted:#F5F5FC}
