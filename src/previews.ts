@@ -43,7 +43,19 @@ export function mountPreview(root: HTMLElement) {
   root.addEventListener('change', render);
   root.querySelector('.preview-example')?.addEventListener('click', () => {
     const input = field('input');
-    if (input) input.value = field('mode')?.value === 'json' ? '{"project":"decoder","local":true}' : 'SGVsbG8sIHdvcmxkLg==';
+    const mode = field('mode');
+    const examples: Record<string,{mode:string;input:string}> = {
+      greeting:{mode:'base64',input:'SGVsbG8sIHdvcmxkLg=='},
+      unicode:{mode:'base64',input:'Q2Fmw6kg4piV'},
+      'encoded-json':{mode:'base64',input:'eyJwcm9qZWN0IjoiZGVjb2RlciIsImxvY2FsIjp0cnVlfQ=='},
+      settings:{mode:'json',input:'{"project":"decoder","local":true}'},
+      list:{mode:'json',input:'[{"name":"Atlas","type":"gaming"},{"name":"decoder","type":"text"}]'},
+      nested:{mode:'json',input:'{"theme":{"name":"Lapis Zenith","colors":["#091336","#2B56B5"]},"tools":{"local":true,"favorites":3}}'}
+    };
+    const chosen = field('example')?.value ?? 'auto';
+    const sample = examples[chosen] ?? examples[mode?.value === 'json' ? 'settings' : 'greeting']!;
+    if (input) input.value = sample.input;
+    if (mode) mode.value = sample.mode;
     render();
   });
 
