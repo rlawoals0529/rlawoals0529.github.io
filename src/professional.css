@@ -88,3 +88,5 @@
 @media(prefers-reduced-motion:no-preference){.project-preview[open] .preview-body{animation:project-arrive 240ms ease-out}}
 @media(max-width:900px){.preview-grid{grid-template-columns:1fr}.project-previews{padding:52px 0}.preview-card{padding:20px}}
 @media(max-width:400px){.preview-fields{grid-template-columns:1fr}}
+
+.preview-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.preview-tools button{padding:7px 12px;font-size:12px;margin:0}.preview-tools button:hover{background:var(--panel);border-color:var(--fg)}
