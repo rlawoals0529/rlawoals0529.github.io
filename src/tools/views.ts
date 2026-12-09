@@ -93,7 +93,7 @@ export function diff(root:Root) {
     summary.dataset.computeMs=String(event.data.computeMs??0);
     report=rows.map(r=>(r.kind==='added'?'+ ':r.kind==='removed'?'- ':'  ')+r.text).join('\n');valid=true;exportButton.disabled=false;status(root,'Comparison ready.');
    };
-   worker.onerror=()=>{stop();q(root,'.diff-summary').textContent='';status(root,'Comparison could not start. Try again or use a smaller input.',true);};
+   worker.onerror=()=>{if(id!==version)return;stop();q(root,'.diff-summary').textContent='';status(root,'Comparison could not start. Try again or use a smaller input.',true);};
    timer=setTimeout(()=>{if(id===version){stop();q(root,'.diff-summary').textContent='';status(root,'Comparison took too long. Reduce the input and try again.',true);}},5000);
    worker.postMessage({id,before:value(root,'before'),after:value(root,'after'),ignoreSpace:q<HTMLInputElement>(root,'[name="whitespace"]').checked});
   }catch(error){stop();q(root,'.diff-summary').textContent='';status(root,(error as Error).message,true);}

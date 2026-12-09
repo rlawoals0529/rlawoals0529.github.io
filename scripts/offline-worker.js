@@ -17,7 +17,7 @@ self.addEventListener('fetch',event=>{
    const cache=await caches.open(CACHE);return await cache.match(path)??await cache.match('/')??Response.error();
   })());return;
  }
- if(!ALLOWED.has(url.pathname))return;
+ if(!ALLOWED.has(url.pathname)&&!url.pathname.startsWith('/assets/'))return;
  event.respondWith((async()=>{
   const current=await caches.open(CACHE),hit=await current.match(url.pathname);if(hit)return hit;
   for(const name of (await caches.keys()).filter(name=>name.startsWith('portfolio-toolbox-'))){const match=await(await caches.open(name)).match(url.pathname);if(match)return match;}

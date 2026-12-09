@@ -4,13 +4,13 @@ export function wireOffline(root:HTMLElement) {
  const status=(text:string)=>{root.querySelector('.offline-status')!.textContent=text;};
  if(!('serviceWorker' in navigator)||!('caches' in window)||!window.isSecureContext){button('enable').disabled=true;status('Offline storage is unavailable in this browser. Tools still work while this page is open.');return;}
  let registration:ServiceWorkerRegistration|undefined,wantsReload=false,removed=false;
- const own=(r:ServiceWorkerRegistration)=>[r.active,r.waiting,r.installing].some(worker=>worker?.scriptURL===new URL('/sw.js',location.origin).href);
+ const own=(r:ServiceWorkerRegistration)=>[r.active,r.waiting,r.installing].some(worker=>worker?.scriptURL===new URL('/sw.js',location.origin).href)||(!r.active&&!r.waiting&&!r.installing&&r.scope===new URL('/',location.origin).href);
  const ready=()=>{button('enable').textContent='Check for an offline update';button('remove').disabled=false;status('An offline copy is saved on this device. Remove it here at any time.');};
  const update=()=>{root.querySelector<HTMLElement>('.offline-update')!.hidden=!registration?.waiting;};
  function watch(r:ServiceWorkerRegistration){
   registration=r;button('remove').disabled=false;update();
   if(r.active)ready();
-  const track=()=>{const worker=r.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'){if(r.active){update();status('An updated copy is ready. Reload when you are finished with your current inputs.');}else ready();}});};
+  const track=()=>{const worker=r.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='redundant')status(r.active?'Update could not be saved. The previous offline copy is still available.':'Offline copy could not be saved. Check your connection and try again.');if(worker.state==='installed'){if(r.active){update();status('An updated copy is ready. Reload when you are finished with your current inputs.');}else ready();}});};
   r.addEventListener('updatefound',track);track();
  }
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(wantsReload)location.reload();else if(!removed)ready();});
