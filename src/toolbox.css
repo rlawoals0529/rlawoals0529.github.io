@@ -60,3 +60,10 @@
 @media(prefers-reduced-motion:no-preference){.tool-tile{transition:transform 180ms,border-color 180ms}.tool-tile:hover{transform:translateY(-3px);border-color:var(--fg)}.tool-workspace{animation:project-arrive 220ms ease-out}}
 @media(max-width:1000px){.toolbox-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-workspace{padding:24px}.tool-workspace-head{flex-direction:column;gap:8px}}
 @media(max-width:680px){.toolbox{padding:52px 0}.toolbox-catalog,.tool-fields,.image-comparison{grid-template-columns:1fr}.tool-tile{padding:20px}.tool-workspace{padding:18px}.toolbox-toolbar>button{flex:1}.tool-color-stops label{width:calc(33% - 8px)}.site-search-open{padding-inline:0;font-size:12px}#site-search-dialog{padding:18px}.tool-workspace-head .tool-actions{width:100%}}
+
+/* Closed project previews form a matched pair; expanded tools use their natural height. */
+.preview-grid{align-items:stretch}
+.preview-card{display:flex;flex-direction:column;align-self:stretch}
+.project-preview{margin-top:auto;padding-top:24px}
+.preview-grid:has(.project-preview[open]){align-items:start}
+.preview-grid:has(.project-preview[open]) .preview-card{align-self:start}

@@ -87,3 +87,13 @@ for(const id of ['palette','mouse','image','text','screenshot','diff','file'])te
  await page.setViewportSize({width:1280,height:900});const probe=await probeContrast(page,themes);
  expect(probe.distinctPalettes).toBe(themes.length);expect(probe.failures,describeFailures(probe.failures)).toEqual([]);
 });
+
+test('collapsed project previews share a height and aligned disclosure rows',async({page})=>{
+ await page.goto('/');await page.setViewportSize({width:1440,height:900});
+ const cards=page.locator('.preview-card'),summaries=page.locator('.project-preview summary');
+ const a=await cards.nth(0).boundingBox(),b=await cards.nth(1).boundingBox();
+ expect(Math.abs(a!.height-b!.height)).toBeLessThanOrEqual(1);
+ const sa=await summaries.nth(0).boundingBox(),sb=await summaries.nth(1).boundingBox();
+ expect(Math.abs(sa!.y-sb!.y)).toBeLessThanOrEqual(1);
+ await summaries.nth(1).click();await expect(page.locator('[data-preview="decoder"] [data-result]')).toBeVisible();
+});
