@@ -90,3 +90,6 @@
 @media(max-width:400px){.preview-fields{grid-template-columns:1fr}}
 
 .preview-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.preview-tools button{padding:7px 12px;font-size:12px;margin:0}.preview-tools button:hover{background:var(--panel);border-color:var(--fg)}
+
+.spotlight-card:first-child .spotlight-copy{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:0 64px}
+@media(max-width:680px){.spotlight-card:first-child .spotlight-copy{display:block}}
