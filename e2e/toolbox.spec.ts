@@ -1,6 +1,12 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,type Download} from '@playwright/test';
 import {probeContrast,describeFailures} from './contrast-probe';
 import themes from '../src/theme/palettes.json' with {type:'json'};
+async function pngSize(download:Download) {
+ const stream=await download.createReadStream();expect(stream).toBeTruthy();
+ const chunks:Buffer[]=[];for await(const chunk of stream!)chunks.push(Buffer.from(chunk));
+ const bytes=Buffer.concat(chunks);expect(bytes.subarray(1,4).toString()).toBe('PNG');
+ return {width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)};
+}
 async function tool(page:import('@playwright/test').Page,id:string){await page.goto('/?tool='+id+'#toolbox');await expect(page.locator('.tool-mount .tool-status')).toHaveCount(1);}
 test('all seven tools have direct links, favorites, recent tools, and combined search',async({page})=>{
  await page.goto('/');await expect(page.locator('.tool-tile')).toHaveCount(7);
@@ -21,7 +27,7 @@ test('palette controls export actual PNG files and valid CSS',async({page})=>{
  await expect(mount.locator('.tool-code')).toContainText('linear-gradient(90deg');
  await mount.getByRole('button',{name:'Add color',exact:true}).click();await expect(mount.locator('input[type=color]')).toHaveCount(5);
  await mount.getByRole('button',{name:'Remove last color',exact:true}).click();await expect(mount.locator('input[type=color]')).toHaveCount(4);
- const download=page.waitForEvent('download');await mount.getByRole('button',{name:'Download wallpaper',exact:true}).click();expect((await download).suggestedFilename()).toBe('palette-wallpaper.png');
+ const download=page.waitForEvent('download');await mount.getByRole('button',{name:'Download wallpaper',exact:true}).click();const file=await download;expect(file.suggestedFilename()).toBe('palette-wallpaper.png');expect(await pngSize(file)).toEqual({width:1920,height:1080});
 });
 test('mouse conversion handles DPI changes, swapping, reset, and invalid input',async({page})=>{
  await tool(page,'mouse');const m=page.locator('.tool-mount');
@@ -56,7 +62,7 @@ for(const id of ['image','screenshot'])test(id+' processes a sample and exports 
  await expect(m.locator('.image-dimensions')).toContainText('960 × 600 original');
  if(id==='image'){await m.locator('[name="crop"]').selectOption('square');await expect(m.locator('.image-dimensions')).toContainText('600 × 600 output');}
  else {await m.locator('[name="padding"]').fill('32');await expect(m.locator('.image-dimensions')).toContainText('1024 × 664 output');}
- const download=page.waitForEvent('download');await m.getByRole('button',{name:'Download image',exact:true}).click();expect((await download).suggestedFilename()).toMatch(/\.png$/);
+ const download=page.waitForEvent('download');await m.getByRole('button',{name:'Download image',exact:true}).click();const file=await download;expect(file.suggestedFilename()).toMatch(/\.png$/);expect(await pngSize(file)).toEqual(id==='image'?{width:600,height:600}:{width:1024,height:664});
  await m.locator('[name="width"]').fill('0');await expect(m.getByRole('button',{name:'Download image',exact:true})).toBeDisabled();
 });
 test('image admission rejects unsupported input and recovers with the sample',async({page})=>{

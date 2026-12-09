@@ -75,7 +75,17 @@ export function signature(bytes: Uint8Array): string {
 export function imageSize(bytes: Uint8Array): {width:number;height:number} {
   const d = new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   const kind = signature(bytes);
-  if(kind==='PNG image' && bytes.length>=24) return {width:d.getUint32(16),height:d.getUint32(20)};
+  if(kind==='PNG image' && bytes.length>=24) {
+    let p=8,count=0;
+    while(p+12<=bytes.length && count++<4096) {
+      const length=d.getUint32(p);if(length>bytes.length-p-12) break;
+      const type=String.fromCharCode(...bytes.slice(p+4,p+8));
+      if(type==='acTL') throw new Error('Animated PNG is not supported.');
+      if(type==='IDAT') break;
+      p+=length+12;
+    }
+    return {width:d.getUint32(16),height:d.getUint32(20)};
+  }
   if(kind==='JPEG image') {
     let p=2;
     while(p+8<bytes.length) {
