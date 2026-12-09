@@ -54,5 +54,37 @@
     "description": "Read file details, identify common file headers, and calculate a fingerprint.",
     "project": "Portfolio tools",
     "source": "https://github.com/rlawoals0529/rlawoals0529.github.io/tree/main/src/tools"
+  },
+  {
+    "id": "cleanup",
+    "name": "Text cleanup & word count",
+    "category": "Text",
+    "description": "Count a draft, clean up spacing, sort a list, and remove duplicate lines.",
+    "project": "Portfolio tools",
+    "source": "https://github.com/rlawoals0529/rlawoals0529.github.io/tree/main/src/tools"
+  },
+  {
+    "id": "units",
+    "name": "Everyday unit converter",
+    "category": "Everyday",
+    "description": "Convert length, weight, temperature, time, and decimal or binary file sizes.",
+    "project": "Portfolio tools",
+    "source": "https://github.com/rlawoals0529/rlawoals0529.github.io/tree/main/src/tools"
+  },
+  {
+    "id": "password",
+    "name": "Password generator",
+    "category": "Everyday",
+    "description": "Create a random password on your device with your choice of character groups.",
+    "project": "Portfolio tools",
+    "source": "https://github.com/rlawoals0529/rlawoals0529.github.io/tree/main/src/tools"
+  },
+  {
+    "id": "url",
+    "name": "URL cleanup",
+    "category": "Everyday",
+    "description": "Remove common tracking fields and inspect a link without opening it.",
+    "project": "Portfolio tools",
+    "source": "https://github.com/rlawoals0529/rlawoals0529.github.io/tree/main/src/tools"
   }
 ]

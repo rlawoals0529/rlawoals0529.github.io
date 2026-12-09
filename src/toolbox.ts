@@ -5,7 +5,7 @@ import {wireOffline} from './offline';
 import {esc} from './render';
 export const TOOLS = catalogData;
 const known=(id:string)=>TOOLS.some(t=>t.id===id);
-const read=(key:string):string[]=>{try{const v:unknown=JSON.parse(localStorage.getItem(key)??'[]');return Array.isArray(v)?v.filter((id):id is string=>typeof id==='string'&&known(id)).slice(0,7):[];}catch{return[];}};
+const read=(key:string):string[]=>{try{const v:unknown=JSON.parse(localStorage.getItem(key)??'[]');return Array.isArray(v)?v.filter((id):id is string=>typeof id==='string'&&known(id)).slice(0,TOOLS.length):[];}catch{return[];}};
 const save=(key:string,v:string[])=>{try{localStorage.setItem(key,JSON.stringify(v));}catch{/* preferences remain usable for this visit */}};
 const toolURL=(id:string)=>'/tools/'+encodeURIComponent(id)+'/#toolbox';
 const toolFromURL=()=>new URL(location.href).searchParams.get('tool')??location.pathname.match(/^\/tools\/([^/]+)\/?$/)?.[1]??null;
@@ -25,14 +25,21 @@ const updateMetadata=(id:string)=>{
 const host=document.getElementById('toolbox');
 if(host) {
  const root=host;
- root.innerHTML='<div class="section-head"><div><p class="eyebrow">Small tools, ready to use</p><h2 id="toolbox-title">The toolbox</h2></div><p>Use these here, or save a direct link. Files and text are processed in your browser.</p></div><div class="toolbox-toolbar"><label class="toolbox-search">Find a tool<input type="search" id="tool-search" placeholder="Try images, colors, JSON…" autocomplete="off"></label><button type="button" id="tool-favorites" aria-pressed="false">Favorites</button><button type="button" id="tool-clear-recent">Clear recent</button></div><div class="toolbox-recent" aria-label="Recently used tools"></div><p class="toolbox-message" role="status"></p><div class="toolbox-catalog"></div><section class="tool-workspace" hidden aria-labelledby="active-tool-title"><div class="tool-workspace-head"><div><p class="eyebrow" id="active-tool-category"></p><h3 id="active-tool-title" tabindex="-1"></h3></div><div class="tool-actions"><button type="button" id="tool-link">Copy tool link</button><button type="button" id="tool-close">Close tool</button></div></div><p class="tool-source"></p><div class="tool-mount"></div></section><section class="offline-panel" id="offline-controls" aria-label="Offline access and saved tool preferences"></section>';
+ root.innerHTML='<div class="section-head"><div><p class="eyebrow">Small tools, ready to use</p><h2 id="toolbox-title">The toolbox</h2></div><p>Use these here, or save a direct link. Files and text are processed in your browser.</p></div><div class="toolbox-toolbar"><label class="toolbox-search">Find a tool<input type="search" id="tool-search" placeholder="Try images, colors, JSON…" autocomplete="off"></label><label class="tool-category">Category<select id="tool-category"><option value="all">All categories</option><option value="Everyday">Everyday</option><option value="Text">Text</option><option value="Images">Images</option><option value="Design">Design</option><option value="Gaming">Gaming</option><option value="Files">Files</option></select></label><button type="button" id="tool-compact" aria-pressed="false">Compact list</button><button type="button" id="tool-favorites" aria-pressed="false">Favorites</button><button type="button" id="tool-clear-recent">Clear recent</button></div><div class="toolbox-recent" aria-label="Recently used tools"></div><p class="toolbox-message" role="status"></p><p class="tool-catalog-count" role="status"></p><div class="toolbox-catalog"></div><button type="button" id="tool-show-all">Show all tools</button><section class="tool-workspace" hidden aria-labelledby="active-tool-title"><div class="tool-workspace-head"><div><p class="eyebrow" id="active-tool-category"></p><h3 id="active-tool-title" tabindex="-1"></h3></div><div class="tool-actions"><button type="button" id="tool-link">Copy tool link</button><button type="button" id="tool-close">Close tool</button></div></div><div class="tool-source"></div><div class="tool-mount"></div></section><section class="offline-panel" id="offline-controls" aria-label="Offline access and saved tool preferences"></section>';
  wireOffline(root.querySelector<HTMLElement>('#offline-controls')!);
- let favorites=read('portfolio:tool-favorites'),recent=read('portfolio:tool-recent'),favoritesOnly=false,current='',cleanup:(()=>void)|undefined,loadVersion=0;
+ let favorites=read('portfolio:tool-favorites'),recent=read('portfolio:tool-recent'),favoritesOnly=false,showAll=false,compact=false,current='',cleanup:(()=>void)|undefined,loadVersion=0;
  const get=<T extends Element>(selector:string)=>root.querySelector<T>(selector)!;
  const message=(text:string)=>{get('.toolbox-message').textContent=text;};
  function catalog() {
    const query=get<HTMLInputElement>('#tool-search').value.trim().toLowerCase();
-   const visible=TOOLS.filter(t=>(!favoritesOnly||favorites.includes(t.id))&&[t.name,t.description,t.category,t.project].join(' ').toLowerCase().includes(query));
+   const category=get<HTMLSelectElement>('#tool-category').value;
+   const matches=TOOLS.filter(t=>(!favoritesOnly||favorites.includes(t.id))&&(category==='all'||t.category===category)&&[t.name,t.description,t.category,t.project].join(' ').toLowerCase().includes(query));
+   const limited=!showAll&&!favoritesOnly&&!query&&category==='all';
+   const featured=['image','text','cleanup','units','palette','mouse'];
+   const visible=limited?featured.map(id=>matches.find(t=>t.id===id)).filter((t):t is typeof TOOLS[number]=>Boolean(t)):matches;
+   get('.toolbox-catalog').classList.toggle('is-compact',compact);
+   get('.tool-catalog-count').textContent=visible.length+' of '+TOOLS.length+' tools'+(limited?' · A few useful starting points':'');
+   const allButton=get<HTMLButtonElement>('#tool-show-all');allButton.hidden=Boolean(query)||favoritesOnly||category!=='all';allButton.textContent=showAll?'Show a few starting points':'Show all '+TOOLS.length+' tools';
    get('.toolbox-catalog').innerHTML=visible.map((t,i)=>'<article class="tool-tile"><p class="eyebrow">'+esc(t.category)+' / '+String(i+1).padStart(2,'0')+'</p><h3><a href="'+toolURL(t.id)+'" data-open="'+t.id+'">'+esc(t.name)+'</a></h3><p>'+esc(t.description)+'</p><div class="tool-tile-actions"><a href="'+toolURL(t.id)+'" data-open="'+t.id+'">Open tool <span aria-hidden="true">↗</span></a><button type="button" data-favorite="'+t.id+'" aria-label="'+(favorites.includes(t.id)?'Unpin ':'Pin ')+esc(t.name)+'" aria-pressed="'+favorites.includes(t.id)+'">'+(favorites.includes(t.id)?'Pinned':'Pin')+'</button></div></article>').join('');
    if(!visible.length)get('.toolbox-catalog').innerHTML='<p class="tool-empty">'+(favoritesOnly?'No favorites match. Pin a tool or switch back to all tools.':'No tools match. Try a shorter search.')+'</p>';
    get('.toolbox-recent').innerHTML=recent.length?'<span>Recent</span>'+recent.map(id=>'<a href="'+toolURL(id)+'" data-open="'+id+'">'+esc(TOOLS.find(t=>t.id===id)!.name)+'</a>').join(''):'<span>Tools you open will appear here. Only tool names are remembered.</span>';
@@ -43,7 +50,8 @@ if(host) {
    const version=++loadVersion;cleanup?.();cleanup=undefined;current=id;
    const workspace=get<HTMLElement>('.tool-workspace');workspace.hidden=false;
    get('#active-tool-title').textContent=tool.name;get('#active-tool-category').textContent=tool.category;
-   get('.tool-source').innerHTML='Built from: <a href="'+tool.source+'">'+esc(tool.project)+' ↗</a>. <a href="https://github.com/rlawoals0529/rlawoals0529.github.io/tree/main/src/tools">This tool’s code ↗</a>';
+   const ownSource='https://github.com/rlawoals0529/rlawoals0529.github.io/tree/main/src/tools';
+   get('.tool-source').innerHTML='<details class="tool-provenance"><summary>About this tool</summary><dl><div><dt>'+(tool.source===ownSource?'Source':'Based on')+'</dt><dd><a href="'+tool.source+'">'+esc(tool.project)+' ↗</a></dd></div>'+(tool.source===ownSource?'':'<div><dt>This implementation</dt><dd><a href="'+ownSource+'">Portfolio tool code ↗</a></dd></div>')+'</dl></details>';
    const mount=get<HTMLElement>('.tool-mount');mount.textContent='Loading tool…';
    if(historyMode==='push')history.pushState(null,'',toolURL(id));updateMetadata(id);
    recent=[id,...recent.filter(item=>item!==id)].slice(0,5);save('portfolio:tool-recent',recent);catalog();
@@ -59,6 +67,9 @@ if(host) {
    if(pin){const id=pin.dataset.favorite!;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save('portfolio:tool-favorites',favorites);catalog();root.querySelector<HTMLButtonElement>('[data-favorite="'+id+'"]')?.focus({preventScroll:true});}
  });
  get<HTMLInputElement>('#tool-search').addEventListener('input',catalog);
+ get<HTMLSelectElement>('#tool-category').addEventListener('change',catalog);
+ get('#tool-show-all').addEventListener('click',()=>{showAll=!showAll;catalog();});
+ get('#tool-compact').addEventListener('click',()=>{compact=!compact;get('#tool-compact').setAttribute('aria-pressed',String(compact));catalog();});
  get<HTMLButtonElement>('#tool-favorites').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;get('#tool-favorites').setAttribute('aria-pressed',String(favoritesOnly));catalog();});
  get('#tool-clear-recent').addEventListener('click',()=>{recent=[];save('portfolio:tool-recent',recent);catalog();message('Recently used tools cleared.');});
  const close=()=>{loadVersion++;cleanup?.();cleanup=undefined;current='';updateMetadata('');get<HTMLElement>('.tool-workspace').hidden=true;get('.tool-mount').textContent='';};
