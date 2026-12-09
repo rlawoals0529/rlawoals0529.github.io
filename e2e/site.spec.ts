@@ -275,16 +275,6 @@ test('reading layout persists and filtering works in list view', async ({ page }
   await page.getByRole('button', { name: 'Grid view', exact: true }).click();
   await expect(page.locator('#work')).toHaveAttribute('data-view','grid');
 });
-test('animations can be paused and resumed across reloads', async ({ page }) => {
-  await ready(page);
-  await page.getByRole('button', { name: 'Pause animations', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-motion','paused');
-  await expect(page.locator('.hero-copy')).toHaveCSS('animation-name','none');
-  await page.reload();
-  await expect(page.getByRole('button', { name: 'Resume animations', exact: true })).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('button', { name: 'Resume animations', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-motion','playing');
-});
 
 test('Atlas excerpt converts sensitivity, rejects invalid values, and collapses with keyboard', async ({ page }) => {
   await ready(page);

@@ -258,18 +258,6 @@ const setProjectView = (view: string) => {
 };
 setProjectView(readPreference('portfolio:view') ?? 'grid');
 for (const button of viewButtons) button.addEventListener('click', () => setProjectView(button.dataset.projectView ?? 'grid'));
-const motionButton = document.getElementById('motion-toggle');
-const setPaused = (paused: boolean) => {
-  document.documentElement.dataset.motion = paused ? 'paused' : 'playing';
-  motionButton?.setAttribute('aria-pressed', String(paused));
-  if (motionButton) motionButton.textContent = paused ? 'Resume animations' : 'Pause animations';
-};
-setPaused(readPreference('portfolio:motion') === 'paused');
-motionButton?.addEventListener('click', () => {
-  const paused = document.documentElement.dataset.motion !== 'paused';
-  setPaused(paused);
-  writePreference('portfolio:motion', paused ? 'paused' : 'playing');
-});
 const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-actions a[href^="#"]')];
 if ('IntersectionObserver' in window) {
   const sectionObserver = new IntersectionObserver(entries => {
