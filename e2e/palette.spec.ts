@@ -79,3 +79,13 @@ test('open palette labels retain AA contrast across all active themes', async ({
   expect(probe.classes).toContain('SPAN.swatch-name');
   expect(probe.failures, describeFailures(probe.failures)).toEqual([]);
 });
+
+test('expanded project excerpts retain contrast in every palette', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-preview="atlas"] summary').click();
+  await page.locator('[data-preview="decoder"] summary').click();
+  await expect(page.locator('[data-preview="decoder"] [data-result]')).toHaveText('Hello, world.');
+  const probe = await probeContrast(page, themes);
+  expect(probe.classes).toContain('OUTPUT.preview-result');
+  expect(probe.failures, describeFailures(probe.failures)).toEqual([]);
+});

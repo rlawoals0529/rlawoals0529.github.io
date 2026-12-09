@@ -105,6 +105,47 @@
       <div class="spotlight-grid" id="spotlight-grid"></div>
     </section>
 
+
+    <section class="project-previews" id="previews" aria-labelledby="previews-title">
+      <div class="section-head"><div><p class="eyebrow">A closer look</p><h2 id="previews-title">Try a small part</h2></div><p>Two working excerpts, adapted for this page. Open the full projects for the complete tools.</p></div>
+      <div class="preview-grid">
+        <article class="preview-card">
+          <p class="eyebrow">Atlas / Sensitivity Lab</p><h3>Keep the same turn distance.</h3>
+          <p>Change games without changing how far your mouse travels for a full turn.</p>
+          <details class="project-preview" data-preview="atlas">
+            <summary><span class="preview-disclosure-label">Show more</span><span class="preview-plus" aria-hidden="true"></span></summary>
+            <div class="preview-body">
+              <p class="preview-note">Base horizontal sensitivity, using the same DPI in both games. Excludes scopes, ADS, acceleration, and perceived FOV matching.</p>
+              <div class="preview-fields">
+                <label>From game<select data-field="from"><option value="0.022">Counter-Strike 2</option><option value="0.07">VALORANT</option></select></label>
+                <label>To game<select data-field="to"><option value="0.07">VALORANT</option><option value="0.022">Counter-Strike 2</option></select></label>
+                <label>Mouse DPI<input data-field="dpi" type="number" min="1" max="100000" value="800" inputmode="numeric"></label>
+                <label>In-game sensitivity<input data-field="sensitivity" type="number" min="0.001" max="1000" step="0.001" value="1" inputmode="decimal"></label>
+              </div>
+              <output class="preview-result" data-result aria-live="polite"></output>
+              <p class="preview-note">Uses Atlas’s documented yaw presets: CS2 0.022 (high confidence), VALORANT 0.07 (community-sourced, medium confidence).</p>
+              <div class="preview-links"><a href="https://atlas.rlawoals0529.workers.dev/#sensitivity">Open Sensitivity Lab ↗</a><a href="https://github.com/rlawoals0529/atlas/blob/main/research/SENSITIVITY_CONVERSION.md">Method and sources ↗</a></div>
+            </div>
+          </details>
+        </article>
+        <article class="preview-card">
+          <p class="eyebrow">decoder / Local tools</p><h3>See what’s inside a string.</h3>
+          <p>Try Base64 decoding or JSON formatting here. The full decoder recognizes more formats and nested values.</p>
+          <details class="project-preview" data-preview="decoder">
+            <summary><span class="preview-disclosure-label">Show more</span><span class="preview-plus" aria-hidden="true"></span></summary>
+            <div class="preview-body">
+              <label class="preview-mode">Read as<select data-field="mode"><option value="base64">Base64 → UTF-8 text</option><option value="json">JSON → formatted JSON</option></select></label>
+              <label class="preview-input-label">Input<textarea data-field="input" rows="3" maxlength="4096" spellcheck="false">SGVsbG8sIHdvcmxkLg==</textarea></label>
+              <button type="button" class="preview-example">Load example</button>
+              <p class="preview-note">This excerpt accepts up to 4,096 characters. Input is processed on this page and is not sent to a server.</p>
+              <output class="preview-result preview-code" data-result aria-live="polite"></output>
+              <div class="preview-links"><a href="https://rlawoals0529.github.io/decoder/">Open decoder ↗</a><a href="https://github.com/rlawoals0529/decoder">View source ↗</a></div>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
     <main id="work" tabindex="-1">
       <div class="section-head explorer-head">
         <div class="section-title-wrap">
