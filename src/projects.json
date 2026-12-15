@@ -4,12 +4,7 @@
     "blurb": "Checks public sites for a username and separates confirmed matches, possible matches, missing accounts, and blocked checks.",
     "description": "Checks public sites for a username and separates confirmed matches, possible matches, missing accounts, and blocked checks.",
     "language": "TypeScript",
-    "topics": [
-      "public-web",
-      "evidence",
-      "cloudflare-workers",
-      "react"
-    ],
+    "topics": [],
     "repo": "https://github.com/rlawoals0529/Ariadne",
     "demo": "https://ariadne.rlawoals0529.workers.dev",
     "stars": 0,
@@ -292,12 +287,7 @@
     "blurb": "A browser-based image workspace for resizing, cropping, format conversion, metadata removal, and image-to-PDF export.",
     "description": "A browser-based image workspace for resizing, cropping, format conversion, metadata removal, and image-to-PDF export.",
     "language": "TypeScript",
-    "topics": [
-      "image-processing",
-      "web-workers",
-      "local-first",
-      "pdf"
-    ],
+    "topics": [],
     "repo": "https://github.com/rlawoals0529/Astralys",
     "demo": "https://astralys.rlawoals0529.workers.dev",
     "stars": 0,
